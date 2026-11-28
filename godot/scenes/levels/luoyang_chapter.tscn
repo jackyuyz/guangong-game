@@ -368,26 +368,51 @@ visible = false
 [node name="Sound" type="Button" parent="UI"]
 visible = false
 theme = ExtResource("shared_theme")
-offset_left = 738.0
-offset_top = 16.0
-offset_right = 800.0
-offset_bottom = 46.0
+offset_left = 815.0
+offset_top = 17.0
+offset_right = 875.0
+offset_bottom = 48.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
-text = "声音 开"
-theme_type_variation = &"WuxiaHUDAction"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("display_font")
+text = "静音"
+metadata/action = "mute"
 
 [node name="Pause" type="Button" parent="UI"]
 visible = false
 theme = ExtResource("shared_theme")
-offset_left = 812.0
-offset_top = 16.0
-offset_right = 866.0
-offset_bottom = 46.0
+offset_left = 880.0
+offset_top = 17.0
+offset_right = 940.0
+offset_bottom = 48.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = ExtResource("display_font")
 text = "暂停"
-theme_type_variation = &"WuxiaHUDAction"
+metadata/action = "pause_click"
+
+[node name="UtilityRule" type="TextureRect" parent="UI"]
+visible = false
+offset_left = 876.0
+offset_top = 23.0
+offset_right = 877.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = SubResource("brush_atlas")
+expand_mode = 1
+texture_filter = 2
+
+[node name="ActionsInk" type="TextureRect" parent="UI"]
+visible = false
+z_index = -1
+offset_left = 798.0
+offset_top = 3.0
+offset_right = 958.0
+offset_bottom = 61.0
+mouse_filter = 2
+texture = ExtResource("ink")
+expand_mode = 1
+texture_filter = 2
 
 [node name="Progress" type="ProgressBar" parent="UI"]
 visible = false

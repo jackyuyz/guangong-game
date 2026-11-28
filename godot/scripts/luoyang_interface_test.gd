@@ -17,6 +17,18 @@ func run() -> void:
 	check(game.overlay.get_theme().resource_path.ends_with("wuxia-game.tres") and game.title.get_theme_font("font").resource_path.ends_with("wuxia-display-font.tres"), "chapter uses the shared silk, body font and display font")
 	check(game.buttons[0].theme_type_variation == &"WuxiaPrimary" and not game.title.text.contains("原型"), "entry uses the shared primary brush and chapter title")
 	check(not game.get_node("UI/Overlay/Panel/Motion").visible and not game.get_node("UI/Overlay/Panel/Prototype").visible, "prototype labels and native switch are retired")
+	var first_hud = load("res://scenes/ui/combat_hud.tscn").instantiate()
+	root.add_child(first_hud)
+	first_hud.hide()
+	await process_frame
+	for pair in [["Sound", "Mute"], ["Pause", "Pause"]]:
+		var button: Button = game.get_node("UI/" + pair[0])
+		var reference: Button = first_hud.get_node(pair[1])
+		check(button.get_rect() == reference.get_rect() and button.get_theme_font("font") == reference.get_theme_font("font") and button.get_theme_font_size("font_size") == reference.get_theme_font_size("font_size") and button.get_theme_stylebox("normal") is StyleBoxEmpty and button.get_theme_stylebox("pressed") == reference.get_theme_stylebox("pressed"), pair[0] + " matches the first chapter's position, calligraphy and transparent brush button")
+		check(game.get_node("Interface").hover_styles.has(button) and button.get_meta("action") == reference.get_meta("action") and button.focus_mode == Control.FOCUS_NONE, pair[0] + " reuses brush feedback and preserves native mouse actions without stealing lane input")
+	check(game.get_node("UI/UtilityRule").get_rect() == first_hud.get_node("UtilityRule2").get_rect() and not game.get_node("UI/UtilityRule").visible, "matching brush divider stays hidden with the entry HUD")
+	check(game.get_node("UI/ActionsInk").texture == first_hud.get_node("TitleInk").texture and game.get_node("UI/ActionsInk").mouse_filter == Control.MOUSE_FILTER_IGNORE and not game.get_node("UI/ActionsInk").visible, "existing title ink supports contrast without covering button input or appearing on entry")
+	first_hud.free()
 	game.overlay_guard = 0.0
 	game._open_settings()
 	check(game.settings_open and game.get_node("UI/Overlay/Settings").visible and not game.get_node("UI/Overlay/Panel").visible, "settings replaces the menu under one shade")
@@ -42,6 +54,10 @@ func run() -> void:
 	check(game.get_node("UI/Keys").visible and not game.get_node("UI/Footer").visible, "tutorial displays one brief lane hint")
 	game.model._begin_play("chase")
 	game._sync_world()
+	game.get_node("UI/Sound").pressed.emit()
+	check(not game.muted and game.get_node("UI/Sound").text == "静音" and game.get_node("UI/UtilityRule").visible and game.get_node("UI/ActionsInk").visible, "sound click unmutes once and uses the first chapter's action label")
+	game.get_node("UI/Sound").pressed.emit()
+	check(game.muted and game.get_node("UI/Sound").text == "开声", "sound click mutes once and offers the matching unmute action")
 	check(not game.get_node("UI/Keys").visible and not game.get_node("UI/Footer").visible, "chase retires the persistent keyboard strip")
 	game.model._begin_play("sprint")
 	game.model.step(2.0)
@@ -54,7 +70,8 @@ func run() -> void:
 	game._sync_world()
 	check(game.get_node("UI/HealthDisplay/HP").value == 1 and game.get_node("UI/HealthDisplay/HP").max_value == 4 and game.get_node("UI/HealthDisplay/LowHealth").visible, "first-chapter HP brush displays four-hit rules and low health")
 	game.overlay_guard = 0.0
-	game._toggle_pause()
+	game.get_node("UI/Pause").pressed.emit()
+	check(game.model.state == "paused" and not game.get_node("Interface").allowed(game.get_node("UI/Pause")), "native HUD pause opens one modal and blocks covered controls")
 	var frozen = [game.model.elapsed, game.model.phase_clock, game.model.lane]
 	game.overlay_guard = 0.0
 	game._open_settings()

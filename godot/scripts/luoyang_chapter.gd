@@ -61,7 +61,7 @@ func begin_chapter() -> void:
 func apply_preferences(sound_muted: bool, reduce_motion: bool) -> void:
 	muted = sound_muted
 	reduced_motion = reduce_motion
-	$UI/Sound.text = "声音 关" if muted else "声音 开"
+	$UI/Sound.text = "开声" if muted else "静音"
 	$UI/Overlay/Panel/Motion.set_pressed_no_signal(reduced_motion)
 	_sync_world()
 
@@ -332,6 +332,7 @@ func _leave() -> void:
 
 func _toggle_sound() -> void:
 	super._toggle_sound()
+	$UI/Sound.text = "开声" if muted else "静音"
 	art.audio_state(self)
 	preferences_changed.emit(muted, reduced_motion)
 
@@ -424,8 +425,9 @@ func _paint_result_details() -> void:
 
 func _sync_interface() -> void:
 	var hud_visible: bool = model.state not in ["ready", "culture", "complete"]
-	for path in ["Title", "Stage", "TitleInk", "Sound", "Pause", "Progress", "HealthDisplay"]:
+	for path in ["Title", "Stage", "TitleInk", "Sound", "Pause", "UtilityRule", "ActionsInk", "Progress", "HealthDisplay"]:
 		get_node("UI/" + path).visible = hud_visible
+	$UI/Sound.text = "开声" if muted else "静音"
 	for path in ["HintInk", "HintBrush", "KeyA", "KeyD"]:
 		get_node("UI/" + path).visible = $UI/Keys.visible
 	$UI/Culture.visible = model.state == "culture" and not overlay.visible
