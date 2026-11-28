@@ -405,14 +405,15 @@ texture_filter = 2
 [node name="ActionsInk" type="TextureRect" parent="UI"]
 visible = false
 z_index = -1
-offset_left = 798.0
+offset_left = 808.0
 offset_top = 3.0
-offset_right = 958.0
+offset_right = 976.0
 offset_bottom = 61.0
 mouse_filter = 2
 texture = ExtResource("ink")
 expand_mode = 1
 texture_filter = 2
+modulate = Color(1, 1, 1, 0.94)
 
 [node name="Progress" type="ProgressBar" parent="UI"]
 visible = false
@@ -490,15 +491,15 @@ mouse_filter = 2
 
 [node name="Ink" type="TextureRect" parent="UI/HealthDisplay"]
 layout_mode = 0
-offset_left = -13.0
-offset_top = -2.0
-offset_right = 324.0
-offset_bottom = 83.0
+offset_left = 6.0
+offset_top = -14.0
+offset_right = 302.0
+offset_bottom = 58.0
 mouse_filter = 2
 texture = ExtResource("ink")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.88)
+modulate = Color(1, 1, 1, 0.82)
 
 [node name="Medallion" type="TextureRect" parent="UI/HealthDisplay"]
 layout_mode = 0
@@ -1164,13 +1165,15 @@ color = Color(0.04, 0.075, 0.06, 1)
 [node name="TitleInk" type="TextureRect" parent="UI"]
 visible = false
 z_index = -1
-offset_left = 320.0
-offset_right = 640.0
+offset_left = 354.0
+offset_right = 674.0
 offset_bottom = 82.0
+offset_top = 0.0
 mouse_filter = 2
 texture = ExtResource("ink")
 expand_mode = 1
 texture_filter = 2
+modulate = Color(1, 1, 1, 0.9)
 
 [node name="SettingsAction" type="Button" parent="UI/Overlay/Panel"]
 offset_left = 388.0
@@ -1294,14 +1297,15 @@ volume_db = -10.0
 [node name="HintInk" type="TextureRect" parent="UI"]
 visible = false
 z_index = -1
-offset_left = 302.0
+offset_left = 308.0
 offset_top = 466.0
-offset_right = 720.0
+offset_right = 726.0
 offset_bottom = 536.0
 mouse_filter = 2
 texture = ExtResource("ink")
 expand_mode = 1
 texture_filter = 2
+modulate = Color(1, 1, 1, 0.88)
 
 [node name="HintBrush" type="TextureRect" parent="UI"]
 visible = false

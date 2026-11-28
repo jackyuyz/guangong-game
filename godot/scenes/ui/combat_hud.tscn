@@ -90,9 +90,9 @@ script = ExtResource("script")
 theme = ExtResource("theme")
 
 [node name="TitleInk" type="TextureRect" parent="."]
-offset_left = 353.0
+offset_left = 382.0
 offset_top = -1.0
-offset_right = 607.0
+offset_right = 636.0
 offset_bottom = 70.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
@@ -101,15 +101,15 @@ texture_filter = 2
 modulate = Color(1, 1, 1, 0.88)
 
 [node name="UtilityInk" type="TextureRect" parent="."]
-offset_left = 728.0
+offset_left = 730.0
 offset_top = -2.0
-offset_right = 962.0
+offset_right = 1010.0
 offset_bottom = 66.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.94)
+modulate = Color(1, 1, 1, 0.9)
 
 [node name="Health" type="Control" parent="."]
 layout_mode = 0
@@ -121,15 +121,15 @@ mouse_filter = 2
 
 [node name="Ink" type="TextureRect" parent="Health"]
 layout_mode = 0
-offset_left = -13.0
-offset_top = -2.0
-offset_right = 324.0
-offset_bottom = 83.0
+offset_left = 6.0
+offset_top = -14.0
+offset_right = 302.0
+offset_bottom = 58.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.88)
+modulate = Color(1, 1, 1, 0.82)
 
 [node name="Medallion" type="TextureRect" parent="Health"]
 layout_mode = 0
@@ -264,15 +264,15 @@ mouse_filter = 2
 
 [node name="Ink" type="TextureRect" parent="Extensions"]
 layout_mode = 0
-offset_left = -18.0
+offset_left = 11.0
 offset_top = -10.0
-offset_right = 245.0
+offset_right = 274.0
 offset_bottom = 37.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.9)
+modulate = Color(1, 1, 1, 0.84)
 
 [node name="Pips" type="Control" parent="Extensions"]
 layout_mode = 0
@@ -519,15 +519,15 @@ visible = false
 
 [node name="Ink" type="TextureRect" parent="BossHealth"]
 layout_mode = 0
-offset_left = -40.0
+offset_left = 14.0
 offset_top = -7.0
-offset_right = 540.0
+offset_right = 594.0
 offset_bottom = 60.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.88)
+modulate = Color(1, 1, 1, 0.86)
 
 [node name="Name" type="Label" parent="BossHealth"]
 layout_mode = 0
@@ -629,15 +629,15 @@ visible = false
 
 [node name="Ink" type="TextureRect" parent="Message"]
 layout_mode = 0
-offset_left = -10.0
+offset_left = 33.0
 offset_top = -2.0
-offset_right = 460.0
+offset_right = 503.0
 offset_bottom = 38.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
 expand_mode = 1
 texture_filter = 2
-modulate = Color(1, 1, 1, 0.92)
+modulate = Color(1, 1, 1, 0.9)
 
 [node name="Text" type="Label" parent="Message"]
 layout_mode = 0
@@ -772,9 +772,9 @@ offset_bottom = 162.0
 mouse_filter = 2
 [node name="Ink" type="TextureRect" parent="RestNotice"]
 layout_mode = 0
-offset_left = -6.0
+offset_left = 26.0
 offset_top = -4.0
-offset_right = 342.0
+offset_right = 374.0
 offset_bottom = 42.0
 mouse_filter = 2
 texture = ExtResource("ink_wash")
