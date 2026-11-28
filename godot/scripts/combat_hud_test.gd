@@ -19,30 +19,30 @@ func run() -> void:
 	game._sync_scene()
 	var hud = game.ui.get_node("Root/HUD")
 	hud.set_process(false)
-	check(hud.get_node("Health/HP").value == 6 and hud.get_node("Health/HP").max_value == 6, "continuous brush health uses the actual six-point health model")
+	check(hud.get_node("Header/Health/HP").value == 6 and hud.get_node("Header/Health/HP").max_value == 6, "continuous brush health uses the actual six-point health model")
 	game.hp = 4
 	game._sync_scene()
-	check(hud.get_node("Health/HP").value == 4 and hud.get_node("Health/Trail").value == 6, "damage updates health immediately and leaves a temporary loss trail")
+	check(hud.get_node("Header/Health/HP").value == 4 and hud.get_node("Header/Health/Trail").value == 6, "damage updates health immediately and leaves a temporary loss trail")
 	hud._process(0.15)
 	hud._process(0.1)
-	check(hud.get_node("Health/Trail").value > 4 and hud.get_node("Health/Trail").value < 6, "loss trail settles progressively after its short delay")
-	var held = hud.get_node("Health/Trail").value
+	check(hud.get_node("Header/Health/Trail").value > 4 and hud.get_node("Header/Health/Trail").value < 6, "loss trail settles progressively after its short delay")
+	var held = hud.get_node("Header/Health/Trail").value
 	game.state = "pause"
 	game._sync_scene()
 	game._sync_scene()
 	hud._process(1.0)
-	check(hud.get_node("Health/Trail").value == held, "repeated pause syncs and time cannot advance health feedback")
+	check(hud.get_node("Header/Health/Trail").value == held, "repeated pause syncs and time cannot advance health feedback")
 	game.state = "play"
 	game._sync_scene()
 	hud._process(1.0)
-	check(hud.get_node("Health/Trail").value == 4, "resuming continues and completes the pending trail")
+	check(hud.get_node("Header/Health/Trail").value == 4, "resuming continues and completes the pending trail")
 	game.hp = 5
 	game._sync_scene()
-	check(hud.get_node("Health/HP").value == 5 and hud.get_node("Health/Trail").value == 5, "healing never leaves a false damage trail")
+	check(hud.get_node("Header/Health/HP").value == 5 and hud.get_node("Header/Health/Trail").value == 5, "healing never leaves a false damage trail")
 	game.hp = 2
 	game.reduced_motion = true
 	game._sync_scene()
-	check(hud.get_node("Health/Trail").value == 2 and hud.get_node("Health/LowHealth").visible, "reduced motion snaps health and low health has a text cue")
+	check(hud.get_node("Header/Health/Trail").value == 2 and hud.get_node("Header/Health/LowHealth").visible, "reduced motion snaps health and low health has a text cue")
 	game.ext.resource = 3
 	game._sync_scene()
 	check(hud.get_node("Extensions/Pips").get_child_count() == 4 and hud.get_node("Extensions/Pips/Pip3").self_modulate != hud.get_node("Extensions/Pips/Pip4").self_modulate, "four authored diamonds distinguish filled from empty qi")
@@ -87,7 +87,7 @@ func run() -> void:
 	game._sync_scene()
 	game._retry()
 	game._sync_scene()
-	check(hud.get_node("Health/HP").value == game.checkpoint.hp and hud.get_node("Health/Trail").value == game.checkpoint.hp and hud.get_node("BossHealth/HP").value == 16, "checkpoint retry resets both real bars and any old damage feedback")
+	check(hud.get_node("Header/Health/HP").value == game.checkpoint.hp and hud.get_node("Header/Health/Trail").value == game.checkpoint.hp and hud.get_node("BossHealth/HP").value == 16, "checkpoint retry resets both real bars and any old damage feedback")
 	game.phase = 0
 	game.reduced_motion = false
 	game._sync_scene()

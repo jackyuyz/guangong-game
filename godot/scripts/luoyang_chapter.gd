@@ -23,6 +23,7 @@ var exit_confirmation = false
 var help_open = false
 var settings_open = false
 var help_from_settings = false
+var help_from_header = false
 var window_active = true
 var result_details = false
 var save_notice = ""
@@ -30,9 +31,12 @@ var save_notice = ""
 
 func _init() -> void:
 	model = ChapterModel.new()
+	pause_button_path = ^"UI/Header/Pause"
+	sound_button_path = ^"UI/Header/Mute"
 
 func _ready() -> void:
 	super._ready()
+	$UI/Header/Help.pressed.connect(_open_header_help)
 	$UI/Story/Advance.pressed.connect(_advance_story)
 	$UI/Culture/Card/Advance.pressed.connect(_advance_story)
 	$UI/Overlay/Panel/SettingsAction.pressed.connect(_open_settings)
@@ -49,6 +53,7 @@ func _ready() -> void:
 func begin_chapter() -> void:
 	settings_open = false
 	help_open = false
+	help_from_header = false
 	exit_confirmation = false
 	$UI/Overlay/Settings.hide()
 	$UI/Overlay/Panel.show()
@@ -61,7 +66,7 @@ func begin_chapter() -> void:
 func apply_preferences(sound_muted: bool, reduce_motion: bool) -> void:
 	muted = sound_muted
 	reduced_motion = reduce_motion
-	$UI/Sound.text = "开声" if muted else "静音"
+	sound_button.text = "开声" if muted else "静音"
 	$UI/Overlay/Panel/Motion.set_pressed_no_signal(reduced_motion)
 	_sync_world()
 
@@ -74,6 +79,10 @@ func _input(event: InputEvent) -> void:
 		if settings_open:
 			if key in [KEY_ESCAPE, KEY_P]: _close_settings()
 			else: $UI/Overlay/Settings.handle_key(event)
+			get_viewport().set_input_as_handled()
+			return
+		if key == KEY_F1:
+			_open_header_help()
 			get_viewport().set_input_as_handled()
 			return
 		if exit_confirmation or help_open:
@@ -146,7 +155,7 @@ func _sync_world() -> void:
 	var phase: String = model.phase
 	var story_state: bool = model.state == "story" or (model.state == "paused" and model.resume_kind == "story")
 	var active: bool = model.state in ["running", "story", "culture", "paused"]
-	$UI/Title.text = "洛阳关"
+	$UI/Header/Title.text = "洛阳关"
 	$UI/Keys.text = "换道" if phase == "tutorial" else "锁定后换道"
 	$UI/Stage.text = {"tutorial": "左右换道", "chase": "追孟坦", "sprint": "带伤冲门", "escape": "孟坦逃脱", "ending": "束伤离关"}.get(phase, "追孟坦，躲韩福")
 	if phase == "chase":
@@ -165,7 +174,7 @@ func _sync_world() -> void:
 		$UI/Progress.value = model.elapsed / ChapterModel.SPRINT_SECONDS * 100.0
 	else:
 		$UI/Progress.value = 0.0
-	$UI/Pause.disabled = model.state not in ["running", "story", "culture", "paused"]
+	pause_button.disabled = model.state not in ["running", "story", "culture", "paused"]
 	$World/MengTan.visible = active and phase in ["tutorial", "chase"]
 	if phase in ["tutorial", "chase"]:
 		$World/MengTan.position = road.project(model.pursuer.lane, model.gap)
@@ -332,7 +341,7 @@ func _leave() -> void:
 
 func _toggle_sound() -> void:
 	super._toggle_sound()
-	$UI/Sound.text = "开声" if muted else "静音"
+	sound_button.text = "开声" if muted else "静音"
 	art.audio_state(self)
 	preferences_changed.emit(muted, reduced_motion)
 
@@ -361,10 +370,20 @@ func _cycle_focus(direction: int) -> void:
 	var current = choices.find(get_viewport().gui_get_focus_owner())
 	choices[posmod(current + direction, choices.size())].grab_focus()
 
-func _show_help(from_settings: bool = false) -> void:
+func _open_header_help() -> void:
+	if overlay_guard > 0.0 or help_open or settings_open or exit_confirmation: return
+	if model.state not in ["running", "story", "paused"]: return
+	if model.state != "paused":
+		_toggle_pause()
+		overlay_guard = 0.0
+	_show_help(false, true)
+	_sync_world()
+
+func _show_help(from_settings: bool = false, from_header: bool = false) -> void:
 	if overlay_guard > 0.0: return
 	help_open = true
 	help_from_settings = from_settings
+	help_from_header = from_header
 	settings_open = false
 	$UI/Overlay/Settings.hide()
 	$UI/Overlay/Panel.show()
@@ -383,6 +402,11 @@ func _close_help() -> void:
 	if help_from_settings:
 		_open_settings()
 		$UI/Overlay/Settings/Help.grab_focus()
+	elif help_from_header:
+		help_from_header = false
+		_show_pause_panel()
+		buttons[0].grab_focus()
+		_sync_world()
 	else:
 		_show_menu()
 		buttons[1].grab_focus()
@@ -425,9 +449,9 @@ func _paint_result_details() -> void:
 
 func _sync_interface() -> void:
 	var hud_visible: bool = model.state not in ["ready", "culture", "complete"]
-	for path in ["Title", "Stage", "TitleInk", "Sound", "Pause", "UtilityRule", "ActionsInk", "Progress", "HealthDisplay"]:
+	for path in ["Header", "Stage", "StageInk"]:
 		get_node("UI/" + path).visible = hud_visible
-	$UI/Sound.text = "开声" if muted else "静音"
+	sound_button.text = "开声" if muted else "静音"
 	for path in ["HintInk", "HintBrush", "KeyA", "KeyD"]:
 		get_node("UI/" + path).visible = $UI/Keys.visible
 	$UI/Culture.visible = model.state == "culture" and not overlay.visible
@@ -441,10 +465,10 @@ func _sync_interface() -> void:
 			buttons[i].remove_theme_stylebox_override("hover")
 			buttons[i].remove_theme_stylebox_override("focus")
 			$Interface.hover_styles.erase(buttons[i])
-	$UI/HealthDisplay/HP.value = model.hp
-	$UI/HealthDisplay/Trail.value = model.hp
-	$UI/HealthDisplay/HP.tooltip_text = "气血 %d / 4" % model.hp
-	$UI/HealthDisplay/LowHealth.visible = model.hp in [1, 2]
+	$UI/Header/Health/HP.value = model.hp
+	$UI/Header/Health/Trail.value = model.hp
+	$UI/Header/Health/HP.tooltip_text = "气血 %d / 4" % model.hp
+	$UI/Header/Health/LowHealth.visible = model.hp in [1, 2]
 	$UI/Overlay/Settings.present_preferences(muted, reduced_motion, window_active, settings_open, save_notice)
 	$Interface.present(self)
 

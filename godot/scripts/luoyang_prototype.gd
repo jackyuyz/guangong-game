@@ -18,6 +18,10 @@ var accessibility_text = ""
 var web_document: JavaScriptObject
 var web_window: JavaScriptObject
 var web_focus_callback: JavaScriptObject
+@export_node_path("Button") var pause_button_path: NodePath = ^"UI/Pause"
+@export_node_path("Button") var sound_button_path: NodePath = ^"UI/Sound"
+@onready var pause_button: Button = get_node(pause_button_path)
+@onready var sound_button: Button = get_node(sound_button_path)
 @onready var road = $Road
 @onready var rider: Node2D = $World/Rider
 @onready var overlay: Control = $UI/Overlay
@@ -29,8 +33,8 @@ var web_focus_callback: JavaScriptObject
 func _ready() -> void:
 	for i in 3:
 		buttons[i].pressed.connect(_overlay_action.bind(i))
-	$UI/Pause.pressed.connect(_toggle_pause)
-	$UI/Sound.pressed.connect(_toggle_sound)
+	pause_button.pressed.connect(_toggle_pause)
+	sound_button.pressed.connect(_toggle_sound)
 	$UI/Overlay/Panel/Motion.toggled.connect(_motion_changed)
 	if OS.has_feature("web"):
 		reduced_motion = bool(JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches"))
@@ -184,8 +188,8 @@ func _sync_world() -> void:
 	$UI/HitFlash.color.a = 0.10 * feedback_time / 0.65 if not reduced_motion else 0.0
 	$World/Archer.visible = model.stage == "arrows"
 	$World/Archer.modulate = Color(1.0, 0.60, 0.35) if warning != "" else Color.WHITE
-	$UI/Pause.disabled = model.state not in ["running", "paused"]
-	$UI/Pause.text = "继续" if model.state == "paused" else "暂停"
+	pause_button.disabled = model.state not in ["running", "paused"]
+	pause_button.text = "继续" if model.state == "paused" else "暂停"
 	if OS.has_feature("web"):
 		var lane_name: String = ["左道", "中道", "右道"][clampi(roundi(model.lane), -1, 1) + 1]
 		var state_name: String = {"ready": "选择练习", "running": "试跑中", "paused": "已暂停", "failed": "气血耗尽", "complete": "试跑完成"}.get(model.state, "")
@@ -281,7 +285,7 @@ func _motion_changed(enabled: bool) -> void:
 
 func _toggle_sound() -> void:
 	muted = not muted
-	$UI/Sound.text = "声音 关" if muted else "声音 开"
+	sound_button.text = "声音 关" if muted else "声音 开"
 	if muted:
 		audio.stop()
 

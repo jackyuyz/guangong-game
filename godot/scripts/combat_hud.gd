@@ -23,11 +23,11 @@ func present(game: Node) -> void:
 		damage_delay = 0.14
 	else:
 		if health > last_hp or new_session or reduced_motion:
-			$Health/Trail.value = health
+			$Header/Health/Trail.value = health
 			damage_delay = 0.0
-	$Health/HP.value = health
-	$Health/HP.tooltip_text = "气血 %d / 6" % health
-	$Health/LowHealth.visible = health > 0 and health <= 2
+	$Header/Health/HP.value = health
+	$Header/Health/HP.tooltip_text = "气血 %d / 6" % health
+	$Header/Health/LowHealth.visible = health > 0 and health <= 2
 	last_hp = health
 	$Extensions.visible = game.phase >= 3 and (game.phase < 7 or game.state == "finishing")
 	for i in 4:
@@ -44,7 +44,7 @@ func present(game: Node) -> void:
 	if approach: $ObjectivePanel/Objective.text = "向右前行"
 	_present_hint(0 if approach else game.phase, new_session)
 	$Controls/Dodge.visible = game.dodge_cooldown > 0.0
-	$Mute.text = "开声" if game.muted else "静音"
+	$Header/Mute.text = "开声" if game.muted else "静音"
 	# Entry narration is already communicated by the boss name. Event/error messages remain.
 	$Message.visible = game.message_time > 0.0 and game.phase >= 3 and not game.message.begins_with("孔秀 ·")
 	$Message/Text.text = game.message
@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 	if damage_delay > 0.0:
 		damage_delay = maxf(0.0, damage_delay - delta)
 	else:
-		$Health/Trail.value = move_toward($Health/Trail.value, $Health/HP.value, delta * 8.0)
+		$Header/Health/Trail.value = move_toward($Header/Health/Trail.value, $Header/Health/HP.value, delta * 8.0)
 	if boss_visible:
 		$BossHealth/Trail.value = move_toward($BossHealth/Trail.value, $BossHealth/HP.value, delta * 14.0)
 
@@ -96,10 +96,10 @@ func _present_rest(game: Node) -> void:
 	var recovering: bool = game.ext.rest_feedback > 0
 	var age: float = game.ext.REST_FEEDBACK_TIME - game.ext.rest_feedback
 	var weight = sin(clampf(age / game.ext.REST_FEEDBACK_TIME, 0, 1) * PI)
-	$Health/RestGain.visible = recovering and not game.reduced_motion and game.hp > game.ext.rest_hp_before
-	$Health/RestGain.position.x = $Health/HP.position.x + $Health/HP.size.x * game.ext.rest_hp_before / 6.0
-	$Health/RestGain.size.x = $Health/HP.size.x * maxf(0, game.hp - game.ext.rest_hp_before) / 6.0
-	$Health/RestGain.modulate.a = weight * .7
+	$Header/Health/RestGain.visible = recovering and not game.reduced_motion and game.hp > game.ext.rest_hp_before
+	$Header/Health/RestGain.position.x = $Header/Health/HP.position.x + $Header/Health/HP.size.x * game.ext.rest_hp_before / 6.0
+	$Header/Health/RestGain.size.x = $Header/Health/HP.size.x * maxf(0, game.hp - game.ext.rest_hp_before) / 6.0
+	$Header/Health/RestGain.modulate.a = weight * .7
 	if recovering and not game.reduced_motion:
 		for i in 4:
 			var pulse = maxf(0, 1.0 - absf(age - (.14 + i * .12)) / .17)

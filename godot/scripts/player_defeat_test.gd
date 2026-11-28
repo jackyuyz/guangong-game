@@ -54,7 +54,7 @@ func run() -> void:
   step(0.05)
   check(game.hp == 0 and game.hits == 3 and game.state == "dying", label + " lethal contact locks defeat on second attack frame")
   check(foe.view.sprite.animation == &"attack" and foe.view.sprite.frame == 1 and game.level.player.sprite.animation == &"fall", label + " shows impact and actual fall together")
-  check(game.ui.get_node("Root/HUD").visible and not game.ui.get_node("Root/Defeat").visible and game.ui.get_node("Root/HUD/Health/HP").value == 0, label + " shows zero health before retry modal")
+  check(game.ui.get_node("Root/HUD").visible and not game.ui.get_node("Root/Defeat").visible and game.ui.get_node("Root/HUD/Header/Health/HP").value == 0, label + " shows zero health before retry modal")
   check(not foe.view.get_node("Telegraph").visible and not foe.combo_pending, label + " cancels warnings and subsequent combo")
   var seconds: float = game.combat_seconds
   var at_x: float = game.x

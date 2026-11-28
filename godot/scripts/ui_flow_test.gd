@@ -69,7 +69,7 @@ func run() -> void:
  await frames()
  game._enter_chapter("dongling")
  game._process(0)
- var mute_center: Vector2=ui.get_node("Root/HUD/Mute").get_global_rect().get_center()
+ var mute_center: Vector2=ui.get_node("Root/HUD/Header/Mute").get_global_rect().get_center()
  for pressed in [true,false]:
   var click=InputEventMouseButton.new()
   click.button_index=MOUSE_BUTTON_LEFT

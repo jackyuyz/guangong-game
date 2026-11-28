@@ -65,8 +65,8 @@ func run() -> void:
 	check(stall.get_node("Sip").playing and not stall.get_node("Sip").stream_paused, "successful recovery starts the short tea sound")
 	check(game.ext.guard_timer == 0 and game.level.player.sprite.animation == &"idle" and game.level.player.sprite.modulate.a == 1, "rest uses a calm idle pose without guard or hurt blinking")
 	step(.2)
-	check(recovery.visible and recovery.strength > 0 and hud.get_node("Health/RestGain").visible, "rest draws the actor outline and only the recovered health segment")
-	check(is_equal_approx(hud.get_node("Health/RestGain").size.x, hud.get_node("Health/HP").size.x / 6), "health highlight covers exactly one gained point")
+	check(recovery.visible and recovery.strength > 0 and hud.get_node("Header/Health/RestGain").visible, "rest draws the actor outline and only the recovered health segment")
+	check(is_equal_approx(hud.get_node("Header/Health/RestGain").size.x, hud.get_node("Header/Health/HP").size.x / 6), "health highlight covers exactly one gained point")
 	check(hud.get_node("RestNotice").visible and hud.get_node("RestNotice/Text").text.contains("气血回复"), "short confirmation states the actual recovery")
 	var actor = game.level.player.sprite
 	check(recovery.get_node("Silhouette").texture == actor.sprite_frames.get_frame_texture(actor.animation,actor.frame) and recovery.get_node("Silhouette").global_transform.is_equal_approx(actor.global_transform), "outline follows the real current frame and authored actor transform")
@@ -97,7 +97,7 @@ func run() -> void:
 	step(.25)
 	check(game.ext.rest_feedback < held_age and game.ext.rest_feedback > 0, "resuming continues rather than restarting recovery")
 	step(.5)
-	check(game.ext.rest_feedback == 0 and not recovery.visible and not hud.get_node("Health/RestGain").visible, "glow and health highlight clear after the short pose")
+	check(game.ext.rest_feedback == 0 and not recovery.visible and not hud.get_node("Header/Health/RestGain").visible, "glow and health highlight clear after the short pose")
 	check(hud.get_node("RestNotice").visible, "confirmation remains briefly after the glow settles")
 	step(1)
 	check(not hud.get_node("RestNotice").visible and not stall.get_node("Sip").playing, "confirmation fades and audio ends without a persistent overlay")
@@ -110,7 +110,7 @@ func run() -> void:
 	game.reduced_motion = true
 	key(KEY_E)
 	game._sync_scene()
-	check(game.hp == 6 and not hud.get_node("Health/RestGain").visible and hud.get_node("RestNotice/Text").text.contains("气血已满"), "full health gives no false healing highlight or message")
+	check(game.hp == 6 and not hud.get_node("Header/Health/RestGain").visible and hud.get_node("RestNotice/Text").text.contains("气血已满"), "full health gives no false healing highlight or message")
 	check(not recovery.visible and game.ext.rest_feedback > 0, "reduced motion suppresses the pulse while retaining the rest timing")
 	game.ext.reset()
 	game._sync_scene()

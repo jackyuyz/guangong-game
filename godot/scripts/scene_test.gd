@@ -25,7 +25,7 @@ func run() -> void:
 	var game = load("res://scenes/main.tscn").instantiate()
 	check(game.has_node("Level/Ground/Player/Visual/Sprite"), "player sprite exists before scene enters tree")
 	check(game.has_node("Level/Backdrop"), "background is an authored node")
-	check(game.has_node("UI/Root/HUD/Health/HP"), "HUD is an authored Control hierarchy")
+	check(game.has_node("UI/Root/HUD/Header/Health/HP"), "HUD is an authored Control hierarchy")
 	check(game.has_node("UI/Root/MainMenu/Start"), "menu has a native Button before runtime")
 	if failures > 0:
 		game.free()
@@ -53,7 +53,7 @@ func run() -> void:
 	game.get_node("Level/Ground/Guards/WaveTwo").position.x = 40
 	var second_guard = game.get_node("Level/Ground/Guards/WaveTwo/Guard2")
 	second_guard.scale = Vector2(1.2, 1.2)
-	game.get_node("UI/Root/HUD/Health").position = Vector2(25, 22)
+	game.get_node("UI/Root/HUD/Header/Health").position = Vector2(25, 22)
 	game.save_path = "/tmp/guangong-scene-%d.cfg" % Time.get_ticks_usec()
 	root.add_child(game)
 	game.set_process(false)
@@ -110,7 +110,7 @@ func run() -> void:
 	sprite.set_frame_and_progress(1, 0.5)
 	game.muted = false
 	game._tone(440, 1.0, 0.1)
-	game.get_node("UI/Root/HUD/Pause").pressed.emit()
+	game.get_node("UI/Root/HUD/Header/Pause").pressed.emit()
 	game._sync_scene()
 	check(game.state == "pause" and game.get_node("UI/Root/Pause").visible, "pause button opens modal")
 	await create_timer(0.2).timeout
@@ -144,8 +144,8 @@ func run() -> void:
 	game.hp = 3
 	game._sync_scene()
 	check(guard.get_node("Telegraph").visible and guard.get_node("AttackHint").visible, "windup shows real warning nodes")
-	check(guard.get_node("Health").value == 1 and game.get_node("UI/Root/HUD/Health/HP").value == 3, "health nodes track combat values")
-	check(game.get_node("UI/Root/HUD/Health").position == Vector2(25, 22), "view syncing preserves authored UI layout")
+	check(guard.get_node("Health").value == 1 and game.get_node("UI/Root/HUD/Header/Health/HP").value == 3, "health nodes track combat values")
+	check(game.get_node("UI/Root/HUD/Header/Health").position == Vector2(25, 22), "view syncing preserves authored UI layout")
 	game.enemies.clear()
 	game._sync_scene()
 	check(not guard.visible, "removed enemies disappear")

@@ -17,6 +17,12 @@ func run() -> void:
 	game.muted = true
 	check(game.overlay.theme.resource_path.ends_with("wuxia-game.tres") and game.buttons[0].theme_type_variation == &"WuxiaPrimary", "exported chapter uses the shared menu theme and primary brush")
 	check(game.title.text == "洛阳关" and not game.get_node("UI/Overlay/Panel/Motion").visible and game.get_node("UI/Culture/Card").theme_type_variation == &"WuxiaPaper", "exported entry, settings and culture retain the unified interface")
+	check(game.get_node("UI/Header").scene_file_path == "res://scenes/ui/chapter_header.tscn" and game.get_node("UI/Header/Title").get_theme_font_size("font_size") == 30 and game.get_node("UI/Header/Help").text == "操作" and not game.get_node("UI/Progress").visible, "exported chapter retains the common header, three actions and title size without a horizontal rule")
+	var header = game.get_node("UI/Header")
+	var ink_aligned: bool = header.get_node("TitleInk").get_rect().has_point(header.get_node("Title").get_rect().get_center())
+	for action in ["Help", "Mute", "Pause"]:
+		ink_aligned = ink_aligned and header.get_node("UtilityInk").get_rect().has_point(header.get_node(action).get_rect().get_center())
+	check(ink_aligned, "export keeps the authored ink offsets behind the title and all three actions")
 	var anchors_ok = true
 	for path in ["World/Rider", "World/MengTan", "World/Archer", "Cutscene/Hero", "Cutscene/MengTan", "Cutscene/HanFu", "Cutscene/HeroTurn", "Cutscene/HeroBinding", "Cutscene/Procession"]:
 		var actor = game.get_node(path)
@@ -31,7 +37,7 @@ func run() -> void:
 	game.model._begin_play("chase")
 	game.model.step(0.3)
 	game._sync_world()
-	check(not game.get_node("UI/Keys").visible and game.get_node("UI/HealthDisplay/HP").max_value == 4, "exported chase clears the hint while retaining four-hit HUD rules")
+	check(not game.get_node("UI/Keys").visible and game.get_node("UI/Header/Health/HP").max_value == 4, "exported chase clears the hint while retaining four-hit HUD rules")
 	check(game.rider.position == game.road.project(game.model.lane, 0.0), "exported rider follows the authored player ground line")
 	check(game.get_node("World/MengTan").is_visible_in_tree() and game.get_node("World/MengTan/Name").visible and not game.get_node("World/Gate").visible, "exported chase keeps a visible target with the gate behind the camera")
 	game.model.step(0.5)

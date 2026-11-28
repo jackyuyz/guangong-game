@@ -25,6 +25,7 @@ RESOURCES = (
 CHAPTER_RESOURCES = (
     "assets/luoyang-audio/harse-gallop-loop2.mp3",
     "scripts/luoyang_chapter_model.gd", "scripts/luoyang_chapter.gd",
+    "scenes/ui/chapter_header.tscn", "scripts/chapter_header.gd",
     "scripts/luoyang_interface.gd", "scripts/wuxia_feedback.gd",
     "scripts/settings_panel.gd", "scenes/ui/settings_panel.tscn",
     "themes/wuxia-game.tres", "themes/wuxia-panel.tres", "themes/wuxia-display-font.tres",

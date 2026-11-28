@@ -21,13 +21,18 @@ func run() -> void:
 	root.add_child(first_hud)
 	first_hud.hide()
 	await process_frame
-	for pair in [["Sound", "Mute"], ["Pause", "Pause"]]:
-		var button: Button = game.get_node("UI/" + pair[0])
-		var reference: Button = first_hud.get_node(pair[1])
+	for pair in [["Help", "Help"], ["Mute", "Mute"], ["Pause", "Pause"]]:
+		var button: Button = game.get_node("UI/Header/" + pair[0])
+		var reference: Button = first_hud.get_node("Header/"+pair[1])
 		check(button.get_rect() == reference.get_rect() and button.get_theme_font("font") == reference.get_theme_font("font") and button.get_theme_font_size("font_size") == reference.get_theme_font_size("font_size") and button.get_theme_stylebox("normal") is StyleBoxEmpty and button.get_theme_stylebox("pressed") == reference.get_theme_stylebox("pressed"), pair[0] + " matches the first chapter's position, calligraphy and transparent brush button")
 		check(game.get_node("Interface").hover_styles.has(button) and button.get_meta("action") == reference.get_meta("action") and button.focus_mode == Control.FOCUS_NONE, pair[0] + " reuses brush feedback and preserves native mouse actions without stealing lane input")
-	check(game.get_node("UI/UtilityRule").get_rect() == first_hud.get_node("UtilityRule2").get_rect() and not game.get_node("UI/UtilityRule").visible, "matching brush divider stays hidden with the entry HUD")
-	check(game.get_node("UI/ActionsInk").texture == first_hud.get_node("TitleInk").texture and game.get_node("UI/ActionsInk").mouse_filter == Control.MOUSE_FILTER_IGNORE and not game.get_node("UI/ActionsInk").visible, "existing title ink supports contrast without covering button input or appearing on entry")
+	check(game.get_node("UI/Header/UtilityRule2").get_rect() == first_hud.get_node("Header/UtilityRule2").get_rect() and not game.get_node("UI/Header").visible, "matching brush divider stays hidden with the entry HUD")
+	check(game.get_node("UI/Header/UtilityInk").texture == first_hud.get_node("Header/TitleInk").texture and game.get_node("UI/Header/UtilityInk").mouse_filter == Control.MOUSE_FILTER_IGNORE and not game.get_node("UI/Header").visible, "existing title ink supports contrast without covering button input or appearing on entry")
+	var header_title: Label = game.get_node("UI/Header/Title")
+	var reference_title: Label = first_hud.get_node("Header/Title")
+	check(game.get_node("UI/Header").scene_file_path == "res://scenes/ui/chapter_header.tscn" and header_title.get_rect() == reference_title.get_rect() and header_title.get_theme_font_size("font_size") == reference_title.get_theme_font_size("font_size") and header_title.get_theme_font("font") == reference_title.get_theme_font("font"), "both chapters share the authored header and identical title typography and geometry")
+	check(game.get_node("UI/Header/Health").get_rect() == first_hud.get_node("Header/Health").get_rect() and game.get_node("UI/Header/Health/Ink").get_rect() == first_hud.get_node("Header/Health/Ink").get_rect() and not game.get_node("UI/Header").has_node("Extensions"), "shared portrait and health layout does not invent a second-chapter charged skill")
+	check(not game.get_node("UI/Progress").visible and game.get_node("UI/Stage").position.y > reference_title.get_rect().end.y + 20 and game.get_node("UI/StageInk").position.y >= 70 and game.get_node("UI/StageInk").get_rect().has_point(game.get_node("UI/Stage").get_rect().get_center()), "chapter-only pursuit status and its ink sit below the common title without a full-width rule")
 	first_hud.free()
 	game.overlay_guard = 0.0
 	game._open_settings()
@@ -54,10 +59,44 @@ func run() -> void:
 	check(game.get_node("UI/Keys").visible and not game.get_node("UI/Footer").visible, "tutorial displays one brief lane hint")
 	game.model._begin_play("chase")
 	game._sync_world()
-	game.get_node("UI/Sound").pressed.emit()
-	check(not game.muted and game.get_node("UI/Sound").text == "静音" and game.get_node("UI/UtilityRule").visible and game.get_node("UI/ActionsInk").visible, "sound click unmutes once and uses the first chapter's action label")
-	game.get_node("UI/Sound").pressed.emit()
-	check(game.muted and game.get_node("UI/Sound").text == "开声", "sound click mutes once and offers the matching unmute action")
+	game.overlay_guard = 0.0
+	var help_frozen = [game.model.elapsed, game.model.phase_clock, game.model.lane]
+	game.get_node("UI/Header/Help").pressed.emit()
+	game._process(1.0)
+	check(game.help_open and game.help_from_header and game.overlay.visible and game.model.state == "paused", "header operation button opens the chapter-specific guide and pauses gameplay")
+	var lane_key = InputEventKey.new()
+	lane_key.physical_keycode = KEY_A
+	lane_key.pressed = true
+	game._input(lane_key)
+	game.get_node("UI/Header/Help").pressed.emit()
+	check([game.model.elapsed, game.model.phase_clock, game.model.lane] == help_frozen, "guide freezes pursuit and lane input, including repeated header clicks")
+	game.overlay_guard = 0.0
+	game._close_help()
+	check(not game.help_open and game.model.state == "paused" and game.buttons[0].has_focus(), "closing header help returns to an explicit focused resume step")
+	game.overlay_guard = 0.0
+	game._toggle_pause()
+	check(game.model.state == "running", "resuming header help returns to the same chase")
+	game.model._story("intro")
+	game.model.phase_clock = 2.0
+	game._sync_world()
+	game.overlay_guard = 0.0
+	var guide_key = InputEventKey.new()
+	guide_key.physical_keycode = KEY_F1
+	guide_key.pressed = true
+	game._input(guide_key)
+	game._process(0.5)
+	check(game.help_open and game.model.state == "paused" and game.model.resume_kind == "story" and game.model.phase_clock == 2.0, "F1 opens the same guide while freezing the exact cinematic frame")
+	game.overlay_guard = 0.0
+	game._close_help()
+	game.overlay_guard = 0.0
+	game._toggle_pause()
+	check(game.model.state == "story" and game.model.phase_clock == 2.0, "guide close and resume preserve cinematic continuity")
+	game.model._begin_play("chase")
+	game._sync_world()
+	game.get_node("UI/Header/Mute").pressed.emit()
+	check(not game.muted and game.get_node("UI/Header/Mute").text == "静音" and game.get_node("UI/Header").visible, "sound click unmutes once and uses the first chapter's action label")
+	game.get_node("UI/Header/Mute").pressed.emit()
+	check(game.muted and game.get_node("UI/Header/Mute").text == "开声", "sound click mutes once and offers the matching unmute action")
 	check(not game.get_node("UI/Keys").visible and not game.get_node("UI/Footer").visible, "chase retires the persistent keyboard strip")
 	game.model._begin_play("sprint")
 	game.model.step(2.0)
@@ -68,10 +107,10 @@ func run() -> void:
 	check(not game.get_node("UI/Keys").visible, "later arrows leave the road clear of help text")
 	game.model.hp = 1
 	game._sync_world()
-	check(game.get_node("UI/HealthDisplay/HP").value == 1 and game.get_node("UI/HealthDisplay/HP").max_value == 4 and game.get_node("UI/HealthDisplay/LowHealth").visible, "first-chapter HP brush displays four-hit rules and low health")
+	check(game.get_node("UI/Header/Health/HP").value == 1 and game.get_node("UI/Header/Health/HP").max_value == 4 and game.get_node("UI/Header/Health/LowHealth").visible, "first-chapter HP brush displays four-hit rules and low health")
 	game.overlay_guard = 0.0
-	game.get_node("UI/Pause").pressed.emit()
-	check(game.model.state == "paused" and not game.get_node("Interface").allowed(game.get_node("UI/Pause")), "native HUD pause opens one modal and blocks covered controls")
+	game.get_node("UI/Header/Pause").pressed.emit()
+	check(game.model.state == "paused" and not game.get_node("Interface").allowed(game.get_node("UI/Header/Pause")), "native HUD pause opens one modal and blocks covered controls")
 	var frozen = [game.model.elapsed, game.model.phase_clock, game.model.lane]
 	game.overlay_guard = 0.0
 	game._open_settings()
