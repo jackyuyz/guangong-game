@@ -24,6 +24,7 @@ RESOURCES = (
 )
 CHAPTER_RESOURCES = (
     "assets/luoyang-audio/harse-gallop-loop2.mp3",
+    "assets/luoyang-audio/qubodup-whoosh.wav",
     "scripts/luoyang_chapter_model.gd", "scripts/luoyang_chapter.gd",
     "scenes/ui/chapter_header.tscn", "scripts/chapter_header.gd",
     "scripts/luoyang_interface.gd", "scripts/wuxia_feedback.gd",

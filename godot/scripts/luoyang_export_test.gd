@@ -34,6 +34,8 @@ func run() -> void:
 	check(anchors_ok, "exported actor frames retain every ground anchor and sprite offset")
 	var gallop = game.get_node("Hooves").stream
 	check(gallop is AudioStreamMP3 and gallop.loop and gallop.resource_path.ends_with("harse-gallop-loop2.mp3"), "exported hoof channel uses the user-supplied full gallop loop")
+	var sword = game.get_node("Effects").stream
+	check(sword is AudioStreamWAV and sword.resource_path.ends_with("qubodup-whoosh.wav") and sword.loop_mode == AudioStreamWAV.LOOP_DISABLED and is_equal_approx(sword.get_length(), 18794.0 / 44100.0) and game.art.sounds.slash == sword, "exported sword cue uses the complete non-looping user recording instead of synthesized noise")
 	game.model._begin_play("chase")
 	game.model.step(0.3)
 	game._sync_world()

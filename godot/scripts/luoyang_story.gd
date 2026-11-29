@@ -81,7 +81,6 @@ func _intro(game: Node, t: float, art: RefCounted) -> void:
 	spark.position = game.get_node("Cutscene/IntroBladeContact").position
 	spark.visible = t >= 1.6 and t < 1.78
 	if art.last_clock < 1.5 and t >= 1.5: art.cue(game, "slash")
-	if art.last_clock < 1.65 and t >= 1.65: art.cue(game, "impact", "BowCue")
 	game.get_node("Cutscene/Carriage").position = game.get_node("Cutscene/WaitingCarriage").position
 	game.get_node("Cutscene/Carriage").scale = Vector2.ONE * 0.95
 	game.get_node("Cutscene/HanFu").pose(0)

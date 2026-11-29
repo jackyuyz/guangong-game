@@ -41,6 +41,7 @@
 [ext_resource type="AudioStream" path="res://assets/main-menu/confirm.wav" id="ui_confirm"]
 
 [ext_resource type="AudioStream" path="res://assets/luoyang-audio/harse-gallop-loop2.mp3" id="gallop_loop"]
+[ext_resource type="AudioStream" path="res://assets/luoyang-audio/qubodup-whoosh.wav" id="sword_whoosh"]
 
 [sub_resource type="FontVariation" id="hint_display"]
 base_font = ExtResource("font")
@@ -651,6 +652,7 @@ stream = ExtResource("gallop_loop")
 volume_db = -12.0
 
 [node name="Effects" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sword_whoosh")
 volume_db = -7.0
 
 [node name="BowCue" type="AudioStreamPlayer" parent="."]

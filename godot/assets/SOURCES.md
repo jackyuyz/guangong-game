@@ -80,3 +80,7 @@ HUD头像复用`animations/guan-yu-sheet.png`首帧，AtlasTexture取(180,122,14
 ## 洛阳马蹄录音
 
 用户提供的Harse Gallop Loop2原MP3已替换完整洛阳的程序马蹄；来源、许可、原件一致性及循环／播放设置见[洛阳音频说明](luoyang-audio/SOURCES.md)。
+
+## 洛阳挥剑录音
+
+开场交锋、斩孟坦与斩韩福使用用户提供的qubodup《Whoosh》，原FLAC保留在素材库，运行工程使用完整16位PCM WAV；这三处不再叠加程序挥刀／撞击短音。来源、CC0许可、转换及播放设置见[洛阳音频说明](luoyang-audio/SOURCES.md#挥剑录音2026-11-28)。

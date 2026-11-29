@@ -6,6 +6,7 @@ var last_hit = 0
 var hit_age = 99.0
 var hoof_clock = 0.0
 const GALLOP = preload("res://assets/luoyang-audio/harse-gallop-loop2.mp3")
+const SWORD = preload("res://assets/luoyang-audio/qubodup-whoosh.wav")
 var sounds: Dictionary = {}
 var story = preload("res://scripts/luoyang_story.gd").new()
 var finale = preload("res://scripts/luoyang_finale.gd").new()
@@ -14,7 +15,8 @@ func _init() -> void:
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 274
 	sounds["hoof"] = GALLOP
-	for kind in ["impact", "bow", "arrow", "slash", "wind"]:
+	sounds["slash"] = SWORD
+	for kind in ["impact", "bow", "arrow", "wind"]:
 		var stream = AudioStreamWAV.new()
 		stream.format = AudioStreamWAV.FORMAT_16_BITS
 		stream.mix_rate = 22050
@@ -208,7 +210,6 @@ func _story(game: Node, phase: String, t: float) -> void:
 		meng.pose(0 if t < 1.0 else (1 if t < 1.24 else (2 if t < 1.55 else 3)))
 		han.pose(0 if t < 1.0 else (5 if t < 1.24 else (6 if t < 1.55 else 7)))
 		if last_clock < 0.86 and t >= 0.86: cue(game, "slash")
-		if last_clock < 1.0 and t >= 1.0: cue(game, "impact", "BowCue")
 		game.get_node("Cutscene/Contact").visible = t >= 1.0 and t < 1.16
 	else:
 		hero.pose(6 if phase == "ending" else 0)
