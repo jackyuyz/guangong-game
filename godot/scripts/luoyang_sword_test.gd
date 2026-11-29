@@ -18,7 +18,7 @@ func run() -> void:
 	game.begin_chapter()
 	var effects: AudioStreamPlayer = game.get_node("Effects")
 	var stream: AudioStreamWAV = game.art.SWORD
-	check(effects.stream == stream and game.art.sounds.slash == stream and stream.resource_path.ends_with("qubodup-whoosh.wav"), "authored effects player and every slash cue use the imported user recording")
+	check(effects.stream == stream and game.art.sounds.slash == stream and stream.resource_path.ends_with("qubodup-whoosh.wav") and effects.playback_type == AudioServer.PLAYBACK_TYPE_STREAM, "authored effects player and every slash cue use the imported user recording with explicit stream playback for Web")
 	check(stream.mix_rate == 44100 and stream.stereo and stream.loop_mode == AudioStreamWAV.LOOP_DISABLED and is_equal_approx(stream.get_length(), 18794.0 / 44100.0), "complete stereo recording retains original duration and speed without looping")
 	for phase in ["intro", "meng_strike", "han_strike"]:
 		var onset = 1.5 if phase == "intro" else 0.86

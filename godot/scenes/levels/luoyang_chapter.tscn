@@ -91,6 +91,9 @@ script = ExtResource("controller")
 pause_button_path = NodePath("UI/Header/Pause")
 sound_button_path = NodePath("UI/Header/Mute")
 
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+
 [node name="Sky" type="Polygon2D" parent="."]
 visible = false
 polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
@@ -650,10 +653,12 @@ mouse_filter = 2
 [node name="Hooves" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("gallop_loop")
 volume_db = -12.0
+playback_type = 1
 
 [node name="Effects" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("sword_whoosh")
 volume_db = -7.0
+playback_type = 1
 
 [node name="BowCue" type="AudioStreamPlayer" parent="."]
 volume_db = -8.0

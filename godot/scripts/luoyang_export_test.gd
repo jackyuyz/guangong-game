@@ -15,6 +15,7 @@ func run() -> void:
 	root.add_child(game)
 	game.set_process(false)
 	game.muted = true
+	check(game.get_node("Camera") is Camera2D and root.get_camera_2d() == game.get_node("Camera") and game.get_node("Camera").position == Vector2(480, 270), "exported chapter owns its camera instead of inheriting the first chapter's road offset")
 	check(game.overlay.theme.resource_path.ends_with("wuxia-game.tres") and game.buttons[0].theme_type_variation == &"WuxiaPrimary", "exported chapter uses the shared menu theme and primary brush")
 	check(game.title.text == "洛阳关" and not game.get_node("UI/Overlay/Panel/Motion").visible and game.get_node("UI/Culture/Card").theme_type_variation == &"WuxiaPaper", "exported entry, settings and culture retain the unified interface")
 	check(game.get_node("UI/Header").scene_file_path == "res://scenes/ui/chapter_header.tscn" and game.get_node("UI/Header/Title").get_theme_font_size("font_size") == 30 and game.get_node("UI/Header/Help").text == "操作" and not game.get_node("UI/Progress").visible, "exported chapter retains the common header, three actions and title size without a horizontal rule")
@@ -33,9 +34,9 @@ func run() -> void:
 			anchors_ok = anchors_ok and actor.get_node("Body/Sprite").offset == -Vector2(frame.get_meta("ground_pivot", Vector2.ZERO))
 	check(anchors_ok, "exported actor frames retain every ground anchor and sprite offset")
 	var gallop = game.get_node("Hooves").stream
-	check(gallop is AudioStreamMP3 and gallop.loop and gallop.resource_path.ends_with("harse-gallop-loop2.mp3"), "exported hoof channel uses the user-supplied full gallop loop")
+	check(gallop is AudioStreamMP3 and gallop.loop and gallop.resource_path.ends_with("harse-gallop-loop2.mp3") and game.get_node("Hooves").playback_type == AudioServer.PLAYBACK_TYPE_STREAM, "exported hoof channel uses the user-supplied full gallop loop with explicit stream playback")
 	var sword = game.get_node("Effects").stream
-	check(sword is AudioStreamWAV and sword.resource_path.ends_with("qubodup-whoosh.wav") and sword.loop_mode == AudioStreamWAV.LOOP_DISABLED and is_equal_approx(sword.get_length(), 18794.0 / 44100.0) and game.art.sounds.slash == sword, "exported sword cue uses the complete non-looping user recording instead of synthesized noise")
+	check(sword is AudioStreamWAV and sword.resource_path.ends_with("qubodup-whoosh.wav") and sword.loop_mode == AudioStreamWAV.LOOP_DISABLED and is_equal_approx(sword.get_length(), 18794.0 / 44100.0) and game.art.sounds.slash == sword and game.get_node("Effects").playback_type == AudioServer.PLAYBACK_TYPE_STREAM, "exported sword cue uses the complete non-looping user recording and explicit stream playback")
 	game.model._begin_play("chase")
 	game.model.step(0.3)
 	game._sync_world()

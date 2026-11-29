@@ -415,6 +415,8 @@ func _leave_luoyang() -> void:
 	ui.process_mode = Node.PROCESS_MODE_INHERIT
 	level.show()
 	ui.show()
+	level.get_node("Camera").make_current()
+	level.get_node("Camera").force_update_scroll()
 	journey.selected = 1
 	_return_to_map(true)
 

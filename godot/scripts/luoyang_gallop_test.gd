@@ -17,7 +17,7 @@ func run() -> void:
 	game.muted = false
 	game.begin_chapter()
 	var hooves: AudioStreamPlayer = game.get_node("Hooves")
-	check(hooves.stream is AudioStreamMP3 and hooves.stream.loop and hooves.stream.resource_path.ends_with("harse-gallop-loop2.mp3"), "authored player uses the user's MP3 with whole-file looping")
+	check(hooves.stream is AudioStreamMP3 and hooves.stream.loop and hooves.stream.resource_path.ends_with("harse-gallop-loop2.mp3") and hooves.playback_type == AudioServer.PLAYBACK_TYPE_STREAM, "authored player uses the user's MP3 with whole-file looping and explicit stream playback for Web")
 	check(not hooves.playing, "standing opening is silent")
 	game.model._begin_play("chase")
 	game.model.next_spawn = INF

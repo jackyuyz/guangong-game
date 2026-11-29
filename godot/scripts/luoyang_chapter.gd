@@ -36,6 +36,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
+	# The host's first-chapter camera may still be at the far end of its road.
+	$Camera.make_current()
+	$Camera.force_update_scroll()
 	$UI/Header/Help.pressed.connect(_open_header_help)
 	$UI/Story/Advance.pressed.connect(_advance_story)
 	$UI/Culture/Card/Advance.pressed.connect(_advance_story)
