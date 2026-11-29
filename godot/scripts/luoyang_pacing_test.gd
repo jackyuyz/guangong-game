@@ -56,7 +56,7 @@ func chase(dt: float, initial: int, reaction: float, penalties = 0) -> Dictionar
 	var spacing = INF
 	for i in range(1, arrivals.size()): spacing = minf(spacing, arrivals[i] - arrivals[i - 1])
 	return {"phase": m.phase, "seconds": m.seconds, "hits": m.hits, "hp": m.hp, "row_spacing": spacing, "rows": arrivals.size()}
-func sprint(dt: float, initial: int, reaction: float) -> Dictionary:
+func sprint(dt: float, initial: int, reaction: float, after_release: bool = false) -> Dictionary:
 	var m = Chapter.new()
 	m.start()
 	m.wounded = true
@@ -76,7 +76,7 @@ func sprint(dt: float, initial: int, reaction: float) -> Dictionary:
 		var active = 0
 		for h in m.hazards:
 			if not h.resolved: active += 1
-			if h.phase == "locked" and not seen.has(h.id):
+			if h.phase == ("flying" if after_release else "locked") and not seen.has(h.id):
 				seen[h.id] = true
 				shots += 1
 				pending = m.elapsed + reaction
@@ -100,13 +100,17 @@ func run() -> void:
 			check(result.row_spacing >= 1.9 and result.rows >= 8, "adjacent rows preserve two-lane travel/reaction room")
 			var arrows = sprint(dt, lane, 0.6)
 			check(arrows.victory and arrows.hits == 0 and arrows.shots == 8 and arrows.max_active == 1, "600ms post-lock response clears eight individual shots at %d FPS, lane %d: %s" % [roundi(1.0 / dt), lane, arrows])
+		var release_dodge = sprint(dt, 0, 0.32, true)
+		check(release_dodge.victory and release_dodge.hits == 0, "320ms release reaction still permits a clean dodge at %d FPS" % roundi(1.0 / dt))
+		var late_dodge = sprint(dt, 0, 0.65, true)
+		check(late_dodge.hits > 0 and not late_dodge.victory, "waiting 650ms after release is now punished by faster arrows")
 		for penalties in [1, 2, 3]:
 			var result = chase(dt, 0, 0.35, penalties)
 			check(result.hits == penalties and result.phase == ("escape" if penalties == 3 else "meng_strike"), "only deliberate collisions affect recovery/escape at %d FPS, hits=%d: %s" % [roundi(1.0 / dt), penalties, result])
 	for index in Pacing.SHOTS.size():
 		var profile = Pacing.shot_profile(index)
 		var after_lock: float = profile.lock_seconds + 88.0 / profile.speed
-		check(after_lock >= (2.0 if index == 0 else 1.5), "shot %d has a measured post-lock window of %.3fs" % [index + 1, after_lock])
+		check(after_lock >= (1.65 if index == 0 else 1.1) and after_lock < (1.8 if index == 0 else 1.35), "shot %d tightens the post-lock window while preserving a fair dodge: %.3fs" % [index + 1, after_lock])
 		var contact: float = Pacing.SHOTS[index] + profile.aim_seconds + after_lock
 		check(contact < (Pacing.SHOTS[index + 1] if index + 1 < Pacing.SHOTS.size() else 30.2), "shot clears before the next draw or final gate breathing room")
 	var m = Chapter.new()

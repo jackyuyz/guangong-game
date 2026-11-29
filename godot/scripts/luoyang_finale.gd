@@ -28,7 +28,8 @@ func update(game: Node, phase: String, t: float) -> void:
 	game.get_node("Cutscene/HeroBinding").hide()
 	game.get_node("Cutscene/Procession").hide()
 	game.get_node("Cutscene/ClosingShade").hide()
-	game.get_node("Cutscene/BindingGate").hide()
+	game.get_node("Cutscene/BindingGate").visible = phase == "han_strike"
+	game.get_node("Cutscene/DepartureGate").hide()
 	if phase == "escape": _escape(game, t)
 	elif phase == "ending": _ending(game, t)
 
@@ -70,7 +71,8 @@ func _ending(game: Node, t: float) -> void:
 	var poses = [0, 1, 2, 3, 4, 5]
 	hero.pose(poses[mini(int(t / 0.55), 5)])
 	var wide = t >= CUT
-	game.get_node("Cutscene/Gate").visible = wide
+	game.get_node("Cutscene/Gate").hide()
+	game.get_node("Cutscene/DepartureGate").visible = wide
 	game.get_node("Cutscene/ArcheryPosition").hide()
 	game.get_node("Cutscene/BindingGate").visible = not wide
 	game.get_node("Cutscene/HanFu").hide()

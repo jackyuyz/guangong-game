@@ -56,7 +56,12 @@ func run() -> void:
 	check(game.model.gap > burst_gap and not game.model.meng_defeated, "exported breakaway opens distance continuously instead of awarding a remote kill")
 	game.model.request_lane(1)
 	game.model.step(5.0)
-	check(game.model.phase == "meng_strike" and game.model.meng_defeated, "exported target can be caught after changing to its actual lane")
+	check(game.model.phase == "chase" and game.model.gap > game.model.CLOSE_APPROACH, "exported wrong-lane miss creates a substantial recovery rather than a five-second reset")
+	for i in 1000:
+		if game.model.phase != "chase": break
+		if game.model.lane_time >= game.model.LANE_SECONDS: game.model.request_lane(signi(game.model.pursuer.target_lane - game.model.target_lane))
+		game.model.step(0.02)
+	check(game.model.phase == "meng_strike" and game.model.meng_defeated, "exported target remains catchable by continuing the same-lane pursuit")
 	game.model._story("intro")
 	game._sync_world()
 	check(game.get_node("Cutscene/Hero").position == game.get_node("Cutscene/HeroRest").position and game.get_node("Cutscene/Hero/Body/Sprite").offset.y < -250, "exported side-view hero remains above the story panel")
@@ -83,16 +88,22 @@ func run() -> void:
 	game.model._story("ending")
 	game.model.phase_clock = 1.8
 	game._sync_world()
-	check(game.get_node("Cutscene/BindingGate").visible and game.get_node("Cutscene/BindingGate").texture == game.get_node("Cutscene/Gate").texture and game.get_node("Cutscene/BindingGate").scale.x > 0.4 and game.get_node("Cutscene/HeroBinding").position == game.get_node("Cutscene/BindingGround").position, "exported bandaging uses the full-sized chapter gate and independent ground anchor")
+	var near_gate: Sprite2D = game.get_node("Cutscene/BindingGate")
+	check(near_gate.visible and near_gate.texture == game.get_node("Cutscene/Gate").texture and is_equal_approx(near_gate.position.y + near_gate.get_rect().end.y * near_gate.scale.y, game.get_node("Cutscene/BindingGround").position.y) and game.get_node("Cutscene/HeroBinding").position == game.get_node("Cutscene/BindingGround").position, "exported bandaging gate and rider share an architectural ground baseline")
 	check(game.get_node("Cutscene/HeroBinding").pose_index == 3 and game.get_node("Cutscene/HeroBinding").visible, "exported ending contains the drawn cloth-tightening pose")
 	game.model.phase_clock = 7.0
 	game._sync_world()
-	check(game.get_node("Cutscene/Procession").visible and game.get_node("Cutscene/HeroBinding").pose_index in [6, 7] and game.get_node("Cutscene/Gate").visible, "exported departure shows the wheeled caravan following the bound rider")
+	check(game.get_node("Cutscene/Procession").visible and game.get_node("Cutscene/HeroBinding").pose_index in [6, 7] and game.get_node("Cutscene/DepartureGate").visible and game.get_node("Cutscene/DepartureGate").scale == near_gate.scale, "exported departure retains the large gate and wheeled caravan following the bound rider")
 	check(game.get_node("Cutscene/Procession").frames[0].atlas.resource_path.ends_with("carriage-walk-v2.png") and not ResourceLoader.exists("res://assets/luoyang-art/carriage-walk.png"), "exported caravan uses the first-chapter identity revision and excludes the rejected candidate")
 	game.model._begin_play("sprint")
 	game.model.step(3.2)
 	game._sync_world()
 	var arrow = game.model.hazards[0]
+	check(game.get_node("UI/WarningBacking") is TextureRect and game.get_node("UI/Warning").get_theme_font_size("font_size") == 17 and game.get_node("UI/Warning").position.y > game.get_node("UI/Stage").position.y + 35, "exported feedback uses the small first-chapter message and ink instead of an oversized rectangle")
+	var prop_z = -10000
+	for group in ["Flags", "Verge", "Grit"]:
+		for prop in game.get_node("Road/" + group).get_children(): prop_z = maxi(prop_z, game.get_node("Road").z_index + prop.z_index)
+	check(prop_z < game.get_node("World/Gate").z_index and not game.get_node("ForkLandscape/Foliage").z_as_relative, "exported gate occludes road props while escape foliage retains its independent foreground layer")
 	var target = game.hazard_nodes[arrow.id].get_node("Target")
 	check(arrow.phase == "locked" and arrow.lock_seconds == 0.75 and target.get_node("Locked").visible and target.get_node("ReleaseBar").visible, "exported opening shot retains the longer lock and authored shape/countdown")
 	arrow.phase = "flying"
@@ -104,6 +115,9 @@ func run() -> void:
 	game.reduced_motion = true
 	game._sync_world()
 	check(projectile.get_node("Flight").visible and not projectile.get_node("Wake").visible and not projectile.get_node("Flight/Ghost").visible and projectile.get_node("Target/Locked").visible, "exported reduced-motion setting retains real arrow and warning without decorative motion")
+	var previous_distance: float = arrow.distance
+	game.model.step(0.04)
+	check(previous_distance - arrow.distance > 3.7 and projectile.z_index > game.get_node("World/Gate").z_index, "exported arrows really fly faster and remain in front of the gate")
 	game.reduced_motion = false
 	game.model._begin_play("chase")
 	for lane in [-1, 0, 1]:

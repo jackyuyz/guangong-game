@@ -189,7 +189,7 @@ func _story(game: Node, phase: String, t: float) -> void:
 	han.rotation = 0.0
 	meng.modulate = Color.WHITE
 	game.get_node("Cutscene/Carriage").visible = phase in ["intro", "ending"]
-	game.get_node("Cutscene/ArcheryPosition").visible = phase in ["ambush", "han_strike", "intro"]
+	game.get_node("Cutscene/ArcheryPosition").visible = phase in ["ambush", "intro"]
 	game.get_node("Cutscene/Slash").visible = attack and t >= 0.95 and t <= 1.16
 	game.get_node("Cutscene/Slash").modulate.a = 0.5 if game.reduced_motion else clampf((1.16 - t) / 0.21, 0.0, 1.0)
 	meng.visible = phase in ["meng_strike", "intro"]

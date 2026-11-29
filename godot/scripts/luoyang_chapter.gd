@@ -161,10 +161,10 @@ func _sync_world() -> void:
 	if phase == "chase":
 		$UI/Stage.text = "追孟坦 · 相距 %d" % ceili(maxf(0.0, model.gap - ChapterModel.CATCH_GAP))
 		$UI/Progress.value = clampf((ChapterModel.INITIAL_GAP - model.gap) / (ChapterModel.INITIAL_GAP - ChapterModel.CATCH_GAP) * 100.0, 0.0, 100.0)
-		if feedback_time <= 0.0 and model.gap <= ChapterModel.CLOSE_APPROACH:
+		if feedback_time <= 0.0:
 			if model.breakaway_notice > 0.0:
 				$UI/Warning.text = "孟坦加速 · 同道追击"
-			elif not model.catch_lane_aligned():
+			elif model.gap <= ChapterModel.CLOSE_APPROACH and not model.catch_lane_aligned():
 				$UI/Warning.text = "同道追击 · 孟坦在" + ["左道", "中道", "右道"][model.pursuer.target_lane + 1]
 			$UI/WarningBacking.visible = not $UI/Warning.text.is_empty()
 		if model.elapsed >= ChapterModel.CHASE_LIMIT - art.finale.WARNING_SECONDS:

@@ -9,9 +9,9 @@ const ROWS = [
 	[40.0, [-1]], [42.6, [0, 1]], [45.2, [-1, 0]],
 	[49.2, [0]], [51.8, [-1, 1]], [54.4, [1]]]
 const SHOTS = [1.8, 6.3, 10.6, 14.5, 17.8, 21.1, 24.4, 27.6]
-const FIRST_SHOT = {"aim_seconds": 1.35, "lock_seconds": 0.75, "speed": 64.0}
-const REGULAR_SHOT = {"aim_seconds": 1.0, "lock_seconds": 0.55, "speed": 76.0}
-const LATE_SHOT = {"aim_seconds": 0.9, "lock_seconds": 0.45, "speed": 82.0}
+const FIRST_SHOT = {"aim_seconds": 1.35, "lock_seconds": 0.75, "speed": 96.0}
+const REGULAR_SHOT = {"aim_seconds": 1.0, "lock_seconds": 0.55, "speed": 120.0}
+const LATE_SHOT = {"aim_seconds": 0.9, "lock_seconds": 0.45, "speed": 132.0}
 const READABLE_DEPTH = 55.0
 const GAP_IMPACT = 3.0
 const GAP_RECOIL_SECONDS = 0.6
