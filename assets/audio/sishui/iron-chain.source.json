@@ -1,0 +1,13 @@
+{
+  "tool": "ElevenLabs creative sfx",
+  "model": "eleven_text_to_sound_v2",
+  "created": "2026-11-29",
+  "flow_id": "Zn13LJXkrMXM8u9WIevO",
+  "generation_id": "DlZQtgXLtaF9188xpulM",
+  "duration_seconds": 6,
+  "prompt": "A short isolated 0.8 second foley of a heavy iron meteor hammer chain being pulled taut and flicked outward: several small dry interlocking steel links sliding, then a tight sharp chain snap rattle. Physical realistic metal, close mic, restrained volume. One brief action beginning immediately. No blade impact, voices, music, ambience or futuristic effects. Natural quick decay.",
+  "source": "iron-chain-source.mp3",
+  "notes": "Source retained without signed download URL. Runtime excerpt trimmed and normalized locally; no speech/music.",
+  "sha256": "41f322fbee18622760cc2d605c36ec363df6ae25fa59875fb93010cc1da44a5b",
+  "runtime_sha256": "e654f073589da80e63a5c4e6de5bdda4c7775de13e9bb8f2a8c48b8a10d2d2a0"
+}

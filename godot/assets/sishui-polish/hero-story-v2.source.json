@@ -1,0 +1,83 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source_filename": "exec-f21a38b1-487a-4b28-bef8-6fd9f6e100de.png",
+  "references": [
+    "godot/assets/sishui-polish/hero-story-v1.png"
+  ],
+  "prompt": "Use case: background-extraction. Repair ONLY the alpha background of this 1774x887 4x2 Guan Yu story sprite sheet. Preserve all eight characters exactly: their poses, red faces, green cloth, gold armor, white/red left-arm bandage, fist-and-palm salute, lowering and seated poses, size, cell positions and crisp pixel colors. Remove ALL gray mottled haze, colored glowing halos and speckles outside character silhouettes. Make ALL empty background fully alpha=0 transparent. Keep solid character pixels opaque. No added shadows, grid, text, frames or other content. Do not change character identity, hands or layout. Genuine clean RGBA sprite cutouts.",
+  "adoption": "selected clean-alpha repair; v1 retained unselected",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "sha256": "7287d14965d7edf8c41b591e9324500e3b3d40cee4e1fd0a2c54d8fa44082919",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "opaque_bounds_per_frame": [
+    [
+      136,
+      57,
+      307,
+      411
+    ],
+    [
+      132,
+      88,
+      320,
+      411
+    ],
+    [
+      140,
+      91,
+      345,
+      411
+    ],
+    [
+      136,
+      57,
+      308,
+      411
+    ],
+    [
+      138,
+      56,
+      327,
+      411
+    ],
+    [
+      131,
+      56,
+      317,
+      411
+    ],
+    [
+      128,
+      70,
+      311,
+      411
+    ],
+    [
+      135,
+      56,
+      320,
+      411
+    ]
+  ],
+  "runtime_frames": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+  ]
+}

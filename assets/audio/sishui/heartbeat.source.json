@@ -1,0 +1,21 @@
+{
+  "tool": "ElevenLabs creative sfx",
+  "model": "eleven_text_to_sound_v2",
+  "created": "2026-11-29",
+  "flow_id": "y2cnaFbVjEi6MEywDkdw",
+  "generation_id": "INXcOnnLdudBGxvJhMhK",
+  "source": "heartbeat-source.mp3",
+  "duration_seconds": 0.48,
+  "prompt": "One isolated tense heartbeat, lub-DUB. Deep rounded chest thud at 0.04s, softer second thud at 0.19s, smooth decay ending by 0.40s then silence. Total 0.5 seconds. Dry organic muffled bass with soft midrange audible on laptop speakers. Restrained ominous game background. No repetition, melody, voices, breathing, ambience, clicks or metallic sound.",
+  "parameters": {
+    "duration_seconds": 0.5,
+    "prompt_influence": 0.7,
+    "loop": false
+  },
+  "notes": "Retained generated source. The source has one dominant chest thud; build_sishui_heartbeat.py pairs it with a softer repeat 180ms later to form a controlled lub-dub. No signed URLs or credentials retained. Runtime tempo is scheduled by the countdown without pitch shifting.",
+  "sha256": "c5fde07378d1c61d023180eb2ce7ab82de62e7714dabbca5723279d47fc99849",
+  "runtime_sha256": "a04a698e490279ec42fcae7b3b835df9bb4f20e8ec658599521fa2a25030516f",
+  "filter": "atrim=0:0.15,asetpts=PTS-STARTPTS,highpass=f=35,lowpass=f=1100,afade=t=in:st=0:d=0.008,afade=t=out:st=0.09:d=0.06",
+  "post_filter_gain": 0.8268070652173913,
+  "runtime_seconds": 0.42
+}

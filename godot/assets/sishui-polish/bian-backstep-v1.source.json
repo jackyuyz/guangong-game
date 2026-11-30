@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "created": "2026-11-29",
+  "source_filename": "exec-58df0d93-7bc8-440a-90e2-5b9d871ccbfa.png",
+  "layout": [
+    4,
+    2
+  ],
+  "reference": "bian-actions-v1.png",
+  "notes": "Eight consecutive in-place contact/down/passing/up gait frames. Generated PNG copied unchanged; per-frame pivots authored in TSCN. Server v1 requires alpha repair and is retained as unselected.",
+  "size": [
+    1774,
+    887
+  ],
+  "sha256": "5eefe2aaf56af2a15ce58474d614dcb3417486646382453fafae7f274c1e7a14",
+  "alpha_range": [
+    0,
+    255
+  ]
+}

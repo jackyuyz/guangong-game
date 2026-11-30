@@ -1,0 +1,162 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source_filename": "exec-e0d7f50d-aa8b-4ab7-ac96-3a042cfdd91e.png",
+  "references": [
+    "docs/art/chapters/03-sishui-pass/concepts/tea-banquet-oblique-v1.png",
+    "assets/art/shared/characters/guan-yu-left-arm-wounded.png",
+    "godot/assets/animations/guan-yu-sheet.png"
+  ],
+  "dimensions": [
+    1774,
+    887
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "95f450f4367b67bcf1e404aa6dcdbc95670283447595d934fd21c7b262b12cb1",
+  "frames": [
+    {
+      "index": 0,
+      "cell": [
+        0.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        132,
+        84,
+        344,
+        405
+      ]
+    },
+    {
+      "index": 1,
+      "cell": [
+        443.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        131,
+        84,
+        343,
+        405
+      ]
+    },
+    {
+      "index": 2,
+      "cell": [
+        887.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        124,
+        81,
+        338,
+        405
+      ]
+    },
+    {
+      "index": 3,
+      "cell": [
+        1330.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        97,
+        59,
+        365,
+        404
+      ]
+    },
+    {
+      "index": 4,
+      "cell": [
+        0.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        118,
+        78,
+        374,
+        401
+      ]
+    },
+    {
+      "index": 5,
+      "cell": [
+        443.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        64,
+        65,
+        384,
+        401
+      ]
+    },
+    {
+      "index": 6,
+      "cell": [
+        887.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        60,
+        75,
+        392,
+        401
+      ]
+    },
+    {
+      "index": 7,
+      "cell": [
+        1330.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        9,
+        84,
+        409,
+        401
+      ]
+    }
+  ],
+  "actual_content": [
+    "seated idle without furniture or weapon",
+    "seated alert minor variant without furniture or weapon",
+    "rising and leaning forward without weapon",
+    "short forward step and reach without weapon",
+    "standing palm-down wrist-control reach without other character",
+    "guandao ready held in both hands",
+    "guandao block held in both hands",
+    "short guandao counterstrike follow-through"
+  ],
+  "limits": [
+    "Frames 0 and 1 are very close seated variants rather than strongly distinct head-turn poses.",
+    "Generated sheet contains eight key poses, not a complete walk or continuous combat animation.",
+    "Floating 4x2 atlas cells must use width/4 and height/2.",
+    "Hand contact positions and ground pivots still need integration against Bian Xi and furniture in Godot."
+  ]
+}

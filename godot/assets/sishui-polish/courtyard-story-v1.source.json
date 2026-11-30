@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source_filename": "exec-74018069-1982-46d0-905c-b521146bc2a8.png",
+  "references": [
+    "godot/assets/sishui-polish/room-interior-v1.png"
+  ],
+  "prompt": "Use case: style-transfer. Production pixel-art game background for the exterior of the same Chinese temple banquet hall in the reference. Keep EXACT same dense hand-painted pixel art, chunky crisp pixels, warm amber lanterns, old dark timber, burgundy-red pillars and jade-green shadows. Fixed elevated oblique side-on 2.5D view matching reference, landscape 16:9. Empty courtyard with a broad walkable stone foreground occupying bottom 45%, continuous flat road from left edge to right edge at y=80%. A modest one-story temple hall across upper right, entrance opening centered x=70%, bottom of doorway at y=65%, only ONE shallow stone threshold, avoid tall stairs. Warm lit wooden entrance large enough for game characters; roof, lattice windows, hanging red banners and two lanterns. Left background a low garden wall, pine tree, faint distant pass gate. A legible dark entry opening and clear uninterrupted route from foreground left to doorway. NO people, horses, carriage, text, labels, UI, or furniture. It is the outside of the reference room at dusk, not a new ornate palace. Opaque full background. Match texture and perspective rigorously.",
+  "transparent_requested": false,
+  "adoption": "selected for entry and farewell story animations",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "mode": "RGB",
+  "sha256": "cc612979c009db693556aa54037233c8b0b54d62661bfd6f40791121c2c65dee"
+}

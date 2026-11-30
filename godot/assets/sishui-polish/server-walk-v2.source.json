@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "created": "2026-11-29",
+  "source_filename": "exec-0807ca96-5215-4a34-a2de-34878ea06143.png",
+  "reference": "server-walk-v1.png",
+  "layout": [
+    4,
+    2
+  ],
+  "notes": "Selected alpha repair; eight original gait poses preserved; PNG copied without programmatic edits.",
+  "size": [
+    1774,
+    887
+  ],
+  "sha256": "dd873f791082da66687e03979eae5c3da4d3c20f5ba1373f65516c1dc0f0cd73",
+  "alpha_range": [
+    0,
+    255
+  ]
+}

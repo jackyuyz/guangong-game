@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "created": "2026-11-29",
+  "source_filename": "exec-fe61cce4-be71-40d5-8cf3-8c2555a75405.png",
+  "layout": [
+    4,
+    2
+  ],
+  "reference": "support-actions-v1.png",
+  "notes": "Eight consecutive in-place contact/down/passing/up gait frames. Generated PNG copied unchanged; per-frame pivots authored in TSCN. Server v1 requires alpha repair and is retained as unselected.",
+  "size": [
+    1774,
+    887
+  ],
+  "sha256": "b71050f08b47624176ac1dd1df38f447cb6868ce3afe385c421067f8be990ad2",
+  "alpha_range": [
+    0,
+    255
+  ]
+}

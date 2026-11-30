@@ -1,0 +1,163 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "adoption": "selected corrected candidate; retain v1 as unselected first pass",
+  "source_filename": "exec-13d43204-a5d0-4d89-bf33-403410a66be2.png",
+  "references": [
+    "godot/assets/sishui-polish/hero-actions-v1.png"
+  ],
+  "dimensions": [
+    1774,
+    887
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "2922cb4ea86db8fa47a049dff61d0ef0cb7b64847ec3a576af4bc5ba013546c5",
+  "frames": [
+    {
+      "index": 0,
+      "cell": [
+        0.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        133,
+        86,
+        343,
+        404
+      ]
+    },
+    {
+      "index": 1,
+      "cell": [
+        443.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        133,
+        85,
+        342,
+        404
+      ]
+    },
+    {
+      "index": 2,
+      "cell": [
+        887.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        125,
+        82,
+        337,
+        404
+      ]
+    },
+    {
+      "index": 3,
+      "cell": [
+        1330.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        99,
+        60,
+        367,
+        404
+      ]
+    },
+    {
+      "index": 4,
+      "cell": [
+        0.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        118,
+        78,
+        372,
+        401
+      ]
+    },
+    {
+      "index": 5,
+      "cell": [
+        443.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        67,
+        65,
+        384,
+        401
+      ]
+    },
+    {
+      "index": 6,
+      "cell": [
+        887.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        61,
+        76,
+        392,
+        401
+      ]
+    },
+    {
+      "index": 7,
+      "cell": [
+        1330.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        10,
+        85,
+        409,
+        400
+      ]
+    }
+  ],
+  "actual_content": [
+    "seated idle without furniture or weapon",
+    "seated alert minor variant without furniture or weapon",
+    "rising and leaning forward without weapon",
+    "short forward step and reach with unbandaged arm; bandaged arm bent at torso",
+    "standing palm-down wrist-control reach with unbandaged arm; bandaged arm bent at torso",
+    "guandao ready held in both hands",
+    "guandao block held in both hands",
+    "short guandao counterstrike follow-through"
+  ],
+  "correction": "Targeted edit moved bandage from extended arm to bent arm in cells3 and4, preserving the reaching hand for uninjured right-arm control.",
+  "limits": [
+    "Frames0 and1 are very close seated variants rather than strongly distinct head-turn poses.",
+    "Eight key poses are not a complete walk or continuous combat animation.",
+    "Use floating Atlas cells width/4 and height/2.",
+    "Frame7 has only 10px opaque left margin but no opaque cut at cell boundary.",
+    "Hand contact points, chair fit and ground pivots require Godot integration."
+  ]
+}

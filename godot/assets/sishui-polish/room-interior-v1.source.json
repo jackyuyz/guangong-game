@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "intent": "edit approved concept into clean room plate",
+  "references": [
+    "docs/art/chapters/03-sishui-pass/concepts/tea-banquet-oblique-v1.png",
+    "builds/previews/shared-header/chapter-01-message-current.png"
+  ],
+  "output": "room-interior-v1.png",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "mode": "RGB",
+  "sha256": "ae0d69027a354b12ee5cc5e73aee3c606e59505fbe8a9de3ec8a3c4516b56b72",
+  "inspection": "Indoor empty room; no people, central furniture, tea objects, weapon or hiding curtain; empty right wall and usable foreground. Existing fixed lanterns and one low cabinet retained."
+}

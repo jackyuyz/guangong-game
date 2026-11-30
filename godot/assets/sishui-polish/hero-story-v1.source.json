@@ -1,0 +1,99 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source_filename": "exec-d67a0bf2-eea6-4fc3-9028-4a6bdfaf21cf.png",
+  "references": [
+    "godot/assets/sishui-polish/hero-actions-v2.png"
+  ],
+  "prompt": "Use case: identity-preserve. Extend the EXACT referenced Guan Yu pixel character into an additional 4 columns x 2 rows sprite sheet, 8 equal square cells, landscape 2:1 (matching reference 1774x887). Full-body cutouts, genuine transparent alpha background. Same red face, long black beard, green headscarf gold ornament, gold shoulder armor, green robe cream edging, white/red bandage on LEFT upper arm. Faces RIGHT, same oblique view and same identity/proportions/pixel density as reference. Feet aligned y=410 within each cell, body centered x=222, character fits completely in each cell with padding, no shadows/furniture. Top row: 0 standing calm unarmed hands relaxed; 1 bending knees halfway lowering to sit, hands on thighs; 2 settled seated upright pose with invisible chair, identical near-left banquet seating to reference cell0; 3 standing after rising, hands lowered calm. Bottom row: 4 beginning a respectful Chinese fist-and-palm salute at chest, uninjured RIGHT fist covered by LEFT palm; 5 fully formed fist-and-palm salute, slight dignified head incline, planted feet; 6 deeper slight bow maintaining same salute (not a kneel); 7 releasing salute returning to standing, hands relaxed. NO weapons in ANY cell (separate prop will be used), no chair, no text, no frame lines. Eight specific action keyframes, do not replace with eight walking poses.",
+  "transparent_requested": true,
+  "adoption": "unselected first pass; low-alpha haze repaired in hero-story-v2",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "sha256": "d0fea759e4c42f54620476973b0d165b37ee0456d3bea80e3640129cbf69efb1",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "opaque_bounds_threshold_192": [
+        137,
+        59,
+        305,
+        409
+      ]
+    },
+    {
+      "index": 1,
+      "opaque_bounds_threshold_192": [
+        133,
+        89,
+        320,
+        410
+      ]
+    },
+    {
+      "index": 2,
+      "opaque_bounds_threshold_192": [
+        140,
+        92,
+        342,
+        410
+      ]
+    },
+    {
+      "index": 3,
+      "opaque_bounds_threshold_192": [
+        137,
+        59,
+        307,
+        410
+      ]
+    },
+    {
+      "index": 4,
+      "opaque_bounds_threshold_192": [
+        139,
+        57,
+        325,
+        409
+      ]
+    },
+    {
+      "index": 5,
+      "opaque_bounds_threshold_192": [
+        132,
+        57,
+        316,
+        409
+      ]
+    },
+    {
+      "index": 6,
+      "opaque_bounds_threshold_192": [
+        128,
+        70,
+        310,
+        409
+      ]
+    },
+    {
+      "index": 7,
+      "opaque_bounds_threshold_192": [
+        135,
+        56,
+        318,
+        409
+      ]
+    }
+  ]
+}

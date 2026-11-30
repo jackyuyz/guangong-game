@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in image_gen",
+  "intent": "extract and redraw approved banquet furniture and props as transparent atlas",
+  "references": [
+    "docs/art/chapters/03-sishui-pass/concepts/tea-banquet-oblique-v1.png",
+    "godot/assets/sishui-polish/room-interior-v1.png"
+  ],
+  "output": "banquet-props-v1.png",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "sha256": "43be7cbff791774e31982dfb47718924ebce3f9ddfb6e75b790be7d4cb9fcbc3",
+  "grid": [
+    4,
+    2
+  ],
+  "cell_size": [
+    443.5,
+    443.5
+  ],
+  "opaque_bounds_per_cell_at_alpha192": [
+    [
+      12,
+      133,
+      436,
+      370
+    ],
+    [
+      80,
+      73,
+      365,
+      395
+    ],
+    [
+      123,
+      84,
+      365,
+      395
+    ],
+    [
+      20,
+      67,
+      427,
+      380
+    ],
+    [
+      127,
+      154,
+      319,
+      324
+    ],
+    [
+      111,
+      82,
+      327,
+      356
+    ],
+    [
+      33,
+      123,
+      409,
+      329
+    ],
+    [
+      176,
+      12,
+      268,
+      429
+    ]
+  ],
+  "frames": [
+    "empty banquet table with red runner",
+    "right-facing near chair",
+    "left-facing far chair",
+    "closed two-leaf curtain",
+    "cup and coaster",
+    "hammer head and hanging ring",
+    "tray with teapot",
+    "complete guandao"
+  ],
+  "inspection": "Eight distinct cells; genuine alpha; no people, background or text. Table and curtain have padding close to cell edges; blade fully inside final cell. Cell centers/alpha bounds should drive Atlas pivots and prop-specific scales, not one scale for all objects."
+}

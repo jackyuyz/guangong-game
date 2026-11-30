@@ -1,0 +1,170 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "adoption": "selected; initial translucent-noise pass was not copied into project",
+  "source_filename": "exec-c057481f-7867-4de1-afee-d32851136e90.png",
+  "initial_source_filename": "exec-92a67a19-98b3-4ad6-a5e7-34674e5be434.png",
+  "references": [
+    "docs/art/chapters/03-sishui-pass/concepts/tea-banquet-oblique-v1.png",
+    "assets/art/chapters/03-sishui-pass/characters/pu-jing.png",
+    "godot/assets/sishui-polish/hero-actions-v2.png"
+  ],
+  "dimensions": [
+    1774,
+    887
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "corner_alpha": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "sha256": "4c36e7d1651e900141c59723c4e3d853998a2fa3e2c173243eb09e09b93a5f2f",
+  "frames": [
+    {
+      "index": 0,
+      "cell": [
+        0.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        131,
+        39,
+        308,
+        412
+      ]
+    },
+    {
+      "index": 1,
+      "cell": [
+        443.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        120,
+        39,
+        316,
+        412
+      ]
+    },
+    {
+      "index": 2,
+      "cell": [
+        887.0,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        89,
+        44,
+        381,
+        412
+      ]
+    },
+    {
+      "index": 3,
+      "cell": [
+        1330.5,
+        0.0,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        90,
+        42,
+        369,
+        412
+      ]
+    },
+    {
+      "index": 4,
+      "cell": [
+        0.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        131,
+        34,
+        345,
+        412
+      ]
+    },
+    {
+      "index": 5,
+      "cell": [
+        443.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        92,
+        34,
+        337,
+        412
+      ]
+    },
+    {
+      "index": 6,
+      "cell": [
+        887.0,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        84,
+        34,
+        325,
+        412
+      ]
+    },
+    {
+      "index": 7,
+      "cell": [
+        1330.5,
+        443.5,
+        443.5,
+        443.5
+      ],
+      "opaque_bounds_threshold_192": [
+        79,
+        39,
+        321,
+        412
+      ]
+    }
+  ],
+  "actual_content": [
+    "Pu Jing standing hands at waist",
+    "Pu Jing lifting small sheathed precept knife hilt with slight rightward attention",
+    "Pu Jing stepping and reaching right",
+    "Pu Jing raised right hand pulling invisible curtain",
+    "tea server carrying wooden tray and teapot",
+    "tea server stepping with short axe handle exposed at rear waist",
+    "tea server stopped and looking right with level tray",
+    "tea server backward step still carrying tray"
+  ],
+  "cleanup": "A single image_gen background-only cleanup removed translucent gray/red/yellow noise; no programmatic image modification.",
+  "limits": [
+    "Monk frame1 head turn is subtle; reinforce the attention direction with camera and curtain movement.",
+    "Four poses per character are key poses, not complete walking cycles.",
+    "All cells require floating 4x2 atlas coordinates; frame pivots remain to be assigned during integration."
+  ]
+}

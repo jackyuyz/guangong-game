@@ -1,0 +1,13 @@
+{
+  "provided": "2026-11-29",
+  "source": "user-provided Downloads/freesound_community-pasos-steps-40285.mp3",
+  "original_file": "freesound_community-pasos-steps-40285.mp3",
+  "runtime_file": "godot/assets/sishui-audio/freesound_community-pasos-steps-40285.mp3",
+  "processing": "unchanged MP3, no trim, gain, resampling or pitch change",
+  "bytes": 81120,
+  "duration_seconds": 4.056,
+  "sample_rate": 24000,
+  "channels": 2,
+  "sha256": "bfa96165d6f64eb52e79ce814d0056268c127b1aa573a9dd419b232b3f0006ec",
+  "license_note": "User-provided asset; no independent online license verification or CC0 claim in this change."
+}

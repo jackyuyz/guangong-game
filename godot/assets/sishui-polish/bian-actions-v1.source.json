@@ -1,0 +1,94 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-29",
+  "asset": "bian-actions-v1.png",
+  "size": [
+    1774,
+    887
+  ],
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "cell_width": 443.5,
+    "cell_height": 443.5
+  },
+  "alpha_range": [
+    0,
+    255
+  ],
+  "sha256": "321a9d7266aedae2641dfaef6e8b4a1f6a5317af67730e57675e9bbae05a3332",
+  "references": [
+    "docs/art/chapters/03-sishui-pass/concepts/tea-banquet-oblique-v1.png",
+    "assets/art/chapters/03-sishui-pass/characters/bian-xi.png"
+  ],
+  "generation": "exec-af6238cb-b1ae-4102-ab06-bc7e9002deb7.png",
+  "selected_alpha_repair": "exec-80205b3c-2169-4f76-b1bb-612c60fdb26b.png",
+  "prompt_file": "bian-actions-v1.prompt.txt",
+  "poses": [
+    "seated welcome",
+    "seated reach toward cup",
+    "seated raised forearm with empty cup grip",
+    "seated wrist restrained reaction",
+    "stand step back reaching waist",
+    "throw toward left with open palm",
+    "recoil defensive reaction",
+    "defeated half-kneel"
+  ],
+  "notes": [
+    "All eight are distinct generated key poses, not a continuous eight-frame animation.",
+    "Cup, chair, hammer and chain intentionally absent for separate scene nodes.",
+    "Initial draft had an off-white semitransparent background; selected image is the image_gen alpha-repair edit, copied without programmatic pixel changes.",
+    "Seated/planted feet at source row-local y408, lower-row feet at y411; runtime should preserve per-pose ground pivots.",
+    "Generation preserved character identity and pixel rendering; wrist/contact anchors still need scene-side visual alignment."
+  ],
+  "alpha_192_bounds_per_cell": [
+    [
+      66,
+      28,
+      373,
+      408
+    ],
+    [
+      58,
+      32,
+      376,
+      408
+    ],
+    [
+      121,
+      32,
+      371,
+      408
+    ],
+    [
+      52,
+      36,
+      385,
+      408
+    ],
+    [
+      114,
+      26,
+      368,
+      411
+    ],
+    [
+      23,
+      22,
+      401,
+      411
+    ],
+    [
+      89,
+      32,
+      387,
+      411
+    ],
+    [
+      73,
+      78,
+      351,
+      411
+    ]
+  ]
+}

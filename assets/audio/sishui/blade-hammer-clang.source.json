@@ -1,0 +1,13 @@
+{
+  "tool": "ElevenLabs creative sfx",
+  "model": "eleven_text_to_sound_v2",
+  "created": "2026-11-29",
+  "flow_id": "hTHlSeG7qE1bhQekuiwq",
+  "generation_id": "1vNsLbEm9tG5fv7Q7kQg",
+  "duration_seconds": 7,
+  "prompt": "A single short clean close-mic medieval steel guandao blade parrying a heavy iron meteor hammer: sharp solid metallic CLANG attack, dense low iron impact, brief bright steel ringing tail fading naturally in under 1.2 seconds. Dry foley recording for a warm wooden Chinese tea hall pixel game. One isolated impact only. No voices, music, wind, explosions, fantasy magic or background ambience. Begin immediately without silence.",
+  "source": "blade-hammer-clang-source.mp3",
+  "notes": "Source retained without signed download URL. Runtime excerpt trimmed and normalized locally; no speech/music.",
+  "sha256": "87e99e4877686b5859b422cf04ce231890014f1dd28fe1d01da74357add4cd7a",
+  "runtime_sha256": "69d4c6e7d8b3b4f0747ef90282bdc87edfb142daf3c65c9b0af2bd59f5ef54f4"
+}

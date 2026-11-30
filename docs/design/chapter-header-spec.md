@@ -11,7 +11,7 @@
 
 ## 实际接入方式
 
-共用真实节点场景为`godot/scenes/ui/chapter_header.tscn`，由`godot/scripts/chapter_header.gd`提供`chapter_title`和`health_capacity`两个实例参数。脚本同时更新编辑器中的文字／容量预览，所有图像、位置、大小和字体仍保存在TSCN，不靠程序绘制整个Header。
+共用真实节点场景为`godot/scenes/ui/chapter_header.tscn`，由`godot/scripts/chapter_header.gd`提供`chapter_title`、`health_capacity`及默认开启的`show_health_bar`实例参数。脚本同时更新编辑器中的文字／容量预览，所有图像、位置、大小和字体仍保存在TSCN，不靠程序绘制整个Header。
 
 - 第一关在`combat_hud.tscn`的`Header`子节点直接实例化该组件，默认东岭关／6血；`combat_hud.gd`继续管理实际血值、损失拖尾、回血高亮与本关扩展区。
 - 第二关在`luoyang_chapter.tscn`的`UI/Header`实例化同一组件，仅配置洛阳关／4血；当前血值由本关控制器同步。状态文字和淡墨位于84–112与78–124的独立行。
@@ -23,3 +23,7 @@
 “操作”打开本关实际指南并冻结关卡；关闭后停留在暂停界面，玩家明确继续。第二关支持鼠标及F1入口，追逐、箭阵与剧情帧均暂停，方向键／A/D不穿透。声音／暂停沿用既有快捷键、偏好与输入保护；原型练习保留旧按钮路径，通过控制器可配置引用兼容。
 
 不改变关卡玩法、难度、保存字段、真实进度或正常首页入口。相关本机验证与截图见UI收尾QA的本日记录。
+
+## 汜水关免扣血遭遇（2026-11-29）
+
+独立茶宴原型使用同一Header，设置`show_health_bar=false`隐藏Rule／Under／Trail／HP及回血／低血反馈；头像、名字、关名和右上三个按钮保持共用。此关失败按阶段重试，不显示四次挨锤的暗示。前两关默认true，气血与动态反馈仍由原控制器管理；本轮第一关HUD31项及洛阳界面44项回归通过，未改变存档字段。

@@ -1,0 +1,20 @@
+{
+  "tool": "built-in image_gen",
+  "created": "2026-11-29",
+  "source_filename": "exec-d7ac01b1-45ff-4b3b-af07-f71e116a0497.png",
+  "layout": [
+    4,
+    2
+  ],
+  "reference": "hero-actions-v2.png",
+  "notes": "Eight consecutive in-place contact/down/passing/up gait frames. Generated PNG copied unchanged; per-frame pivots authored in TSCN. Server v1 requires alpha repair and is retained as unselected.",
+  "size": [
+    1774,
+    887
+  ],
+  "sha256": "30f100cdf7a73ab3131a22ad3d6249e022e41cef341de14f5def1b3f7d687d97",
+  "alpha_range": [
+    0,
+    255
+  ]
+}

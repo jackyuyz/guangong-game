@@ -1,0 +1,100 @@
+{
+  "created": "2026-11-29",
+  "tool": "built-in image_gen",
+  "source_filename": "exec-6938f7db-9a56-4e5b-9016-8c4fca52425a.png",
+  "references": [
+    "godot/assets/sishui-polish/bian-actions-v1.png",
+    "godot/assets/sishui-polish/support-actions-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Additional pixel-art story gesture sheet using EXACT TWO referenced characters. 4 columns x 2 rows, eight equal square cells, landscape 2:1 matching 1774x887, transparent alpha. Same pixel texture and scale as references, full bodies, sole baseline y=410 in every cell and centered x=222 with generous padding. TOP ROW ALL Bian Xi matching image1, dark blue/gold armor, bronze helmet red plume, red scarf, moustache, faces LEFT: cell0 standing politely open-palmed inviting guest to enter; cell1 half turn aside with arm extended toward entrance; cell2 lowering toward invisible seat, bent knees; cell3 settled seated, open welcoming palm, match original cell0. BOTTOM ROW ALL Pu Jing matching monk at top row of image2, shaved head, thin moustache, ochre yellow robe with brown drape, sheathed small knife remains at belt, faces RIGHT: cell4 standing palms together politely at chest; cell5 slight head-and-shoulders bow with palms together; cell6 returning upright from bow with palms together; cell7 relaxed standing with arm gently indicating exit, friendly and calm. Character identity, clothing and head size must stay exactly consistent. No tray bearer, no weapons in hands, no furniture, no shadows, no text or grid lines. Distinct sequential narrative poses, not combat.",
+  "transparent_requested": true,
+  "adoption": "selected for entry and farewell story animations",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "sha256": "a8badb4b9f032fd1a737aa1c455a28dec3950a405bd2cf4eb688e86569327e07",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "opaque_bounds_threshold_192": [
+        68,
+        24,
+        345,
+        417
+      ]
+    },
+    {
+      "index": 1,
+      "opaque_bounds_threshold_192": [
+        56,
+        25,
+        371,
+        417
+      ]
+    },
+    {
+      "index": 2,
+      "opaque_bounds_threshold_192": [
+        132,
+        60,
+        353,
+        417
+      ]
+    },
+    {
+      "index": 3,
+      "opaque_bounds_threshold_192": [
+        72,
+        57,
+        360,
+        417
+      ]
+    },
+    {
+      "index": 4,
+      "opaque_bounds_threshold_192": [
+        143,
+        40,
+        310,
+        396
+      ]
+    },
+    {
+      "index": 5,
+      "opaque_bounds_threshold_192": [
+        108,
+        55,
+        298,
+        396
+      ]
+    },
+    {
+      "index": 6,
+      "opaque_bounds_threshold_192": [
+        135,
+        40,
+        306,
+        396
+      ]
+    },
+    {
+      "index": 7,
+      "opaque_bounds_threshold_192": [
+        111,
+        40,
+        363,
+        396
+      ]
+    }
+  ]
+}
