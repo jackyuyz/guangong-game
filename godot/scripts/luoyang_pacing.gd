@@ -18,3 +18,20 @@ const GAP_RECOIL_SECONDS = 0.6
 
 static func shot_profile(index: int) -> Dictionary:
 	return FIRST_SHOT if index == 0 else (REGULAR_SHOT if index < 4 else LATE_SHOT)
+
+static func random_rows(rng: RandomNumberGenerator) -> Array:
+	# Keep authored breathing room and row sizes; shuffle only the occupied lanes.
+	var rows: Array = []
+	var previous_open = [-1, 0, 1]
+	for beat in ROWS:
+		# Consecutive rows share an opening while both are visible on the road.
+		var safe_lane: int = previous_open[rng.randi_range(0, previous_open.size() - 1)]
+		var lanes = [-1, 0, 1]
+		lanes.erase(safe_lane)
+		if rng.randi_range(0, 1) == 1: lanes.reverse()
+		lanes.resize(beat[1].size())
+		lanes.sort()
+		rows.append([beat[0], lanes])
+		previous_open = [-1, 0, 1]
+		for lane in lanes: previous_open.erase(lane)
+	return rows

@@ -34,6 +34,11 @@ var _pursuer_dt = 0.0
 var tutorial_directions: Array[int] = []
 var checkpoint: Dictionary = {}
 var pursuer = preload("res://scripts/luoyang_pursuer.gd").new()
+var obstacle_rng = RandomNumberGenerator.new()
+var chase_rows: Array = []
+
+func _init() -> void:
+	obstacle_rng.randomize()
 
 func start(_selected_mode: String = "chapter") -> void:
 	mode = "chapter"
@@ -50,6 +55,7 @@ func start(_selected_mode: String = "chapter") -> void:
 	pursuer.reset()
 	tutorial_directions.clear()
 	checkpoint.clear()
+	chase_rows.clear()
 	escape_origin = Vector2.ZERO
 	gap_recoil = 0.0
 	breakaway_left = 0.0
@@ -70,7 +76,9 @@ func _story(selected_phase: String) -> void:
 	events.append("phase")
 
 func _begin_play(selected_phase: String) -> void:
+	var carried_hp = hp
 	_begin_stage("arrows" if selected_phase == "sprint" else "barricades")
+	if selected_phase == "sprint": hp = carried_hp
 	pursuer.reset()
 	phase = selected_phase
 	phase_clock = 0.0
@@ -80,7 +88,9 @@ func _begin_play(selected_phase: String) -> void:
 	breakaway_left = 0.0
 	breakaway_notice = 0.0
 	breakaways = 0
-	if phase == "chase": next_spawn = Pacing.ROWS[0][0]
+	if phase == "chase":
+		if chase_rows.is_empty(): chase_rows = Pacing.random_rows(obstacle_rng)
+		next_spawn = chase_rows[0][0]
 	elif phase == "sprint": next_spawn = Pacing.SHOTS[0]
 	if phase == "chase":
 		gap = INITIAL_GAP
@@ -88,7 +98,7 @@ func _begin_play(selected_phase: String) -> void:
 		switches = 0
 		seconds = 0.0
 	if phase in ["chase", "sprint"]:
-		checkpoint = {"phase": phase, "seconds": seconds, "hits": hits, "switches": switches, "wounded": wounded}
+		checkpoint = {"phase": phase, "seconds": seconds, "hits": hits, "switches": switches, "wounded": wounded, "hp": hp}
 	events.append("phase")
 
 func request_lane(direction: int) -> void:
@@ -143,10 +153,10 @@ func _spawn_due() -> void:
 		_add_hazard("barricade", 0)
 		next_spawn += 5.0
 	elif phase == "chase":
-		while spawn_index < Pacing.ROWS.size() and elapsed >= Pacing.ROWS[spawn_index][0]:
-			var row: Array = Pacing.ROWS[spawn_index]
+		while spawn_index < chase_rows.size() and elapsed >= chase_rows[spawn_index][0]:
+			var row: Array = chase_rows[spawn_index]
 			spawn_index += 1
-			next_spawn = Pacing.ROWS[spawn_index][0] if spawn_index < Pacing.ROWS.size() else INF
+			next_spawn = chase_rows[spawn_index][0] if spawn_index < chase_rows.size() else INF
 			# Consume close-approach beats too: a later collision must not replay a backlog.
 			if gap <= CLOSE_APPROACH: continue
 			for occupied_lane in row[1]:
@@ -218,6 +228,7 @@ func _next_story() -> void:
 			_begin_play("sprint")
 		"han_strike": _story("ending")
 		"ending":
+			hp = 4
 			phase = "culture"
 			state = "culture"
 			phase_clock = 0.0
@@ -254,6 +265,7 @@ func retry() -> void:
 	switches = int(saved.switches)
 	seconds = float(saved.seconds)
 	wounded = bool(saved.wounded)
+	hp = int(saved.hp)
 	meng_defeated = wounded
 	wound_events = 1 if wounded else 0
 	_begin_play(str(saved.phase))

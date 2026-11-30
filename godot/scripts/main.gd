@@ -404,6 +404,7 @@ func _luoyang_preferences(sound_muted: bool, reduce_motion: bool) -> void:
 func _leave_luoyang() -> void:
 	if state != "chapter_two" or not is_instance_valid(chapter_two):
 		return
+	if chapter_two.model.victory_locked: hp = 6
 	chapter_two.set_process(false)
 	chapter_two.set_process_input(false)
 	chapter_two.get_node("UI").hide()

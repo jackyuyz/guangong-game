@@ -62,6 +62,7 @@ func begin_chapter() -> void:
 	$UI/Overlay/Panel.show()
 	reported_victory = false
 	previous_phase = ""
+	feedback_time = 0.0
 	model.start("chapter")
 	_close_overlay()
 	_sync_world()

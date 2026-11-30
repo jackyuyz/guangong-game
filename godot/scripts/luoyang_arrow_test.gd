@@ -10,6 +10,7 @@ func check(ok: bool, label: String) -> void:
 		failures += 1
 		push_error("FAIL: " + label)
 func arrow(lane: int, depth: float, phase = "flying") -> Node2D:
+	game.model.start()
 	game.model._begin_play("sprint")
 	game.model.hits = 0
 	game.model.seconds = 0.0

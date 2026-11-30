@@ -178,6 +178,8 @@ func _sync_world() -> void:
 				warning = "瞄准中" if hazard.phase == "aim" else "箭路已定 · 换道"
 	for id in hazard_nodes.keys():
 		if id not in active_ids:
+			# queue_free waits for frame end; retire stale artwork before the next phase draws.
+			hazard_nodes[id].hide()
 			hazard_nodes[id].queue_free()
 			hazard_nodes.erase(id)
 	$UI/Health.text = "气血  " + "● ".repeat(model.hp) + "○ ".repeat(4 - model.hp)

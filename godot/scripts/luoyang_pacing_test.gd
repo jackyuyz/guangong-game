@@ -10,9 +10,10 @@ func check(ok: bool, label: String) -> void:
 	else:
 		failures += 1
 		push_error("FAIL: " + label)
-func chase(dt: float, initial: int, reaction: float, penalties = 0) -> Dictionary:
+func chase(dt: float, initial: int, reaction: float, penalties = 0, seed_value: int = 274) -> Dictionary:
 	var m = Chapter.new()
 	m.start()
+	m.obstacle_rng.seed = seed_value
 	m._begin_play("chase")
 	m.lane = initial
 	m.from_lane = initial
@@ -45,7 +46,7 @@ func chase(dt: float, initial: int, reaction: float, penalties = 0) -> Dictionar
 					best = absf(candidate - m.lane)
 			direction = signi(safe - m.target_lane)
 			respond_at = m.elapsed + reaction
-		if m.gap <= m.CLOSE_APPROACH and m.target_lane not in blocked and m.pursuer.target_lane not in blocked and m.lane_time >= m.LANE_SECONDS and not is_finite(respond_at):
+		if m.gap <= m.CLOSE_APPROACH and m.target_lane not in blocked and m.pursuer.target_lane not in blocked and m.target_lane + signi(m.pursuer.target_lane - m.target_lane) not in blocked and m.lane_time >= m.LANE_SECONDS and not is_finite(respond_at):
 			m.request_lane(signi(m.pursuer.target_lane - m.target_lane))
 		m.step(dt)
 		for h in m.hazards:
@@ -84,6 +85,9 @@ func sprint(dt: float, initial: int, reaction: float, after_release: bool = fals
 		m.step(dt)
 	return {"phase": m.phase, "hits": m.hits, "shots": shots, "max_active": max_active, "victory": m.victory_locked}
 func run() -> void:
+	for seed_value in range(32):
+		var randomized = chase(1.0 / 15.0, seed_value % 3 - 1, 0.45, 0, seed_value)
+		check(randomized.phase == "meng_strike" and randomized.hits == 0 and randomized.row_spacing >= 1.9, "seed %d retains a clean readable random route: %s" % [seed_value, randomized])
 	for lane in [-1, 0, 1]:
 		var still = Chapter.new()
 		still.start()
