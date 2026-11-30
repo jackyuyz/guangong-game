@@ -144,6 +144,52 @@ func run() -> void:
 	game.save_notice = "本次进度未能保存"
 	game._sync_world()
 	check(game.get_node("UI/SaveNotice").text == game.save_notice and game.get_node("UI/Footer").visible and not game.get_node("UI/Keys").visible, "save failure remains visible outside collapsed stats")
+	game.overlay_guard = 0.0
+	game._open_settings()
+	game.overlay_guard = 0.0
+	game.get_node("UI/Overlay/Settings/Close").pressed.emit()
+	check(game.model.state == "complete" and game.get_node("UI/Overlay/Panel").is_visible_in_tree() and game.buttons[0].is_visible_in_tree(), "result settings returns to visible completion actions")
+	for phase in ["chase", "sprint", "escape"]:
+		game.begin_chapter()
+		game.model._begin_play("chase")
+		if phase == "sprint":
+			game.model.hp = 3
+			game.model._begin_play("sprint")
+		if phase == "escape": game.model._fail("孟坦逃脱")
+		else:
+			game.model.hp = 1
+			game.model._hit("arrow" if phase == "sprint" else "barricade")
+		game.model.step(5.0)
+		game._process(0.0)
+		check(game.model.state == "failed" and game.buttons[0].is_visible_in_tree(), phase + " failure shows retry before opening settings")
+		game.overlay_guard = 0.0
+		game.get_node("UI/Overlay/Panel/SettingsAction").pressed.emit()
+		game.overlay_guard = 0.0
+		game.get_node("UI/Overlay/Settings/Close").pressed.emit()
+		check(game.model.state == "failed" and game.overlay.visible and game.get_node("UI/Overlay/Panel").is_visible_in_tree() and game.buttons[0].is_visible_in_tree() and game.buttons[2].is_visible_in_tree(), phase + " settings Done restores visible retry and return actions")
+		game.overlay_guard = 0.0
+		game._open_settings()
+		game.overlay_guard = 0.0
+		game.get_node("UI/Overlay/Settings/Help").pressed.emit()
+		game.overlay_guard = 0.0
+		game._close_help()
+		game.overlay_guard = 0.0
+		var close_key = InputEventKey.new()
+		close_key.physical_keycode = KEY_ESCAPE
+		close_key.pressed = true
+		game._input(close_key)
+		check(not game.settings_open and not game.help_open and game.buttons[0].is_visible_in_tree() and game.get_viewport().gui_get_focus_owner() == game.get_node("UI/Overlay/Panel/SettingsAction"), phase + " nested guide and Escape return to a visible focused failure menu")
+		game.embedded = true
+		var returns: Array = []
+		var on_return = func(): returns.append(true)
+		game.return_requested.connect(on_return)
+		game.overlay_guard = 0.0
+		game._overlay_action(2)
+		check(returns.size() == 1, phase + " restored return action reaches the host")
+		game.return_requested.disconnect(on_return)
+		game.overlay_guard = 0.0
+		game._overlay_action(0)
+		check(game.model.state == "running" and not game.overlay.visible and game.model.hp == (3 if phase == "sprint" else 4), phase + " restored retry preserves the correct checkpoint health")
 	var font = load("res://assets/ui/wuxia-reading-font.ttf")
 	var text = FileAccess.get_file_as_string("res://scripts/luoyang_chapter.gd") + FileAccess.get_file_as_string("res://scenes/levels/luoyang_chapter.tscn") + FileAccess.get_file_as_string("res://scripts/luoyang_story.gd") + FileAccess.get_file_as_string("res://scripts/luoyang_finale.gd")
 	var missing = ""

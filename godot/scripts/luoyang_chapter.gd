@@ -302,6 +302,8 @@ func _pause_for_focus_loss() -> void:
 func _show_result() -> void:
 	_clear_input()
 	overlay.show()
+	$UI/Overlay/Panel.show()
+	$UI/Overlay/Settings.hide()
 	story_panel.hide()
 	overlay_guard = 0.25
 	title.text = "洛阳已过" if model.victory_locked else model.failure_reason
