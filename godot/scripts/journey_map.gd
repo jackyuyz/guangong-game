@@ -153,12 +153,15 @@ func present() -> void:
 	$ScrollClip/Caravan.position = $ScrollClip/TravelEnd.position if complete_first else $ScrollClip/TravelStart.position
 	if progress.is_cleared("luoyang"):
 		$ScrollClip/Caravan.position = $ScrollClip/TravelLuoyangEnd.position
+	if progress.is_cleared("sishui"):
+		$ScrollClip/Caravan.position = $ScrollClip/TravelSishuiEnd.position
 	if _celebration_pending and ready_to_start:
 		_celebration_pending = false
 		if not reduced_motion and complete_first:
 			var destination = $ScrollClip/Caravan.position
 			$ScrollClip/Caravan.position = _caravan_origin
-			var seal: Control = $ScrollClip/Stops/Pass2/Seal if progress.is_cleared("luoyang") else $ScrollClip/Stops/Pass1/Seal
+			var last_clear = 2 if progress.is_cleared("sishui") else 1 if progress.is_cleared("luoyang") else 0
+			var seal: Control = nodes[last_clear].get_node("Seal")
 			seal.scale = Vector2(1.5, 1.5)
 			_celebration = create_tween()
 			_celebration.tween_property($ScrollClip/Caravan, "position", destination, .8)

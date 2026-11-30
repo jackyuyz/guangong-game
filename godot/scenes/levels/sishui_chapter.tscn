@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prototypes/sishui_prototype.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/sishui_chapter.gd" id="chapter"]
+
+[node name="SishuiChapter" instance=ExtResource("base")]
+script = ExtResource("chapter")
+
+[node name="MapReturn" type="Button" parent="UI/Root/Card"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 132.0
+offset_right = 186.0
+offset_bottom = 165.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "返回旅图"
+
+[node name="SaveNotice" type="Label" parent="UI/Root"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 516.0
+offset_right = 840.0
+offset_bottom = 539.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.83, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1

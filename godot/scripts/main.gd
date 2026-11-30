@@ -87,6 +87,8 @@ var muted = false
 var save_path = "user://progress.cfg"
 var tone_player: AudioStreamPlayer
 var chapter_two: Node
+var chapter_three: Node
+var _sishui_clear_recorded = false
 
 func _ready() -> void:
 	get_window().title = "关公 · 过五关斩六将"
@@ -120,6 +122,7 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN]:
 		window_active = true
 		if is_instance_valid(ui) and ui.is_node_ready(): ui.get_node("Root/MainMenu").present_music(self)
+		if is_instance_valid(chapter_three): chapter_three.set_window_active(true)
 		if is_instance_valid(journey): journey.set_suspended(state != "map" or not utility_panel.is_empty())
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or (what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and not OS.has_feature("web")):
 		_pause_for_focus_loss()
@@ -127,6 +130,7 @@ func _notification(what: int) -> void:
 func _on_web_focus_change(_arguments: Array) -> void:
 	window_active = not _web_document.hidden and _web_document.hasFocus()
 	ui.get_node("Root/MainMenu").present_music(self)
+	if is_instance_valid(chapter_three): chapter_three.set_window_active(window_active)
 	journey.set_suspended(state != "map" or not window_active or not utility_panel.is_empty())
 	if _web_document.hidden or not _web_document.hasFocus():
 		_pause_for_focus_loss()
@@ -134,6 +138,7 @@ func _on_web_focus_change(_arguments: Array) -> void:
 func _pause_for_focus_loss() -> void:
 	window_active = false
 	if is_instance_valid(ui) and ui.is_node_ready(): ui.get_node("Root/MainMenu").present_music(self)
+	if is_instance_valid(chapter_three): chapter_three.set_window_active(false)
 	if is_instance_valid(journey): journey.set_suspended(true)
 	if state in ["play", "finishing", "dying", "dialogue", "prologue"]:
 		resume_state = state
@@ -151,7 +156,7 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _menu_departing: return
-	if state == "chapter_two":
+	if state in ["chapter_two", "chapter_three"]:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -220,6 +225,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _action(action: String) -> void:
 	if _menu_departing: return
+	if state in ["chapter_two", "chapter_three"]: return
 	if not utility_panel.is_empty() and action not in ["settings", "help", "utility_close", "mute", "motion", "sound_on", "sound_off", "motion_on", "motion_off"]:
 		return
 	if action in ["sound_on", "sound_off", "motion_on", "motion_off"]:
@@ -385,7 +391,24 @@ func _return_to_map(preserve: bool = false) -> void:
 	_sync_scene()
 
 func _enter_chapter(id: String) -> void:
-	if state != "map" or not utility_panel.is_empty() or journey.suspended or not journey.ready_to_start or journey._release_pending or not journey.can_enter(id) or id not in ["dongling", "luoyang"]:
+	if state != "map" or not utility_panel.is_empty() or journey.suspended or not journey.ready_to_start or journey._release_pending or not journey.can_enter(id) or id not in ["dongling", "luoyang", "sishui"]:
+		return
+	if id == "sishui":
+		state = "chapter_three"
+		_sishui_clear_recorded = false
+		_sync_scene()
+		ui.get_node("BladeCursor")._hide_cursor()
+		level.hide()
+		ui.hide()
+		level.process_mode = Node.PROCESS_MODE_DISABLED
+		ui.process_mode = Node.PROCESS_MODE_DISABLED
+		tone_player.stop()
+		chapter_three = preload("res://scenes/levels/sishui_chapter.tscn").instantiate()
+		chapter_three.return_requested.connect(_leave_sishui)
+		chapter_three.cleared.connect(_clear_sishui)
+		chapter_three.preferences_changed.connect(_sishui_preferences)
+		add_child(chapter_three)
+		chapter_three.apply_preferences(muted, reduced_motion)
 		return
 	if id == "luoyang":
 		state = "chapter_two"
@@ -448,7 +471,37 @@ func _leave_luoyang() -> void:
 	ui.show()
 	level.get_node("Camera").make_current()
 	level.get_node("Camera").force_update_scroll()
-	journey.selected = 1
+	journey.selected = journey.recommended() if progress.is_cleared("luoyang") else 1
+	_return_to_map(true)
+
+func _clear_sishui() -> void:
+	if state != "chapter_three" or not is_instance_valid(chapter_three) or not chapter_three.model.victory_locked or _sishui_clear_recorded:
+		return
+	_sishui_clear_recorded = true
+	_first_clear_pending = not progress.is_cleared("sishui")
+	progress.mark_cleared("sishui", 0)
+	progress.save_file()
+	chapter_three.save_notice = progress.error_text
+
+func _sishui_preferences(sound_muted: bool) -> void:
+	muted = sound_muted
+	_save()
+	if is_instance_valid(chapter_three): chapter_three.save_notice = progress.error_text
+
+func _leave_sishui() -> void:
+	if state != "chapter_three" or not is_instance_valid(chapter_three): return
+	chapter_three.stop_audio()
+	chapter_three.process_mode = Node.PROCESS_MODE_DISABLED
+	chapter_three.get_node("UI").hide()
+	chapter_three.queue_free()
+	chapter_three = null
+	level.process_mode = Node.PROCESS_MODE_INHERIT
+	ui.process_mode = Node.PROCESS_MODE_INHERIT
+	level.show()
+	ui.show()
+	level.get_node("Camera").make_current()
+	level.get_node("Camera").force_update_scroll()
+	journey.selected = 2
 	_return_to_map(true)
 
 func _finish_prologue() -> void:
@@ -585,7 +638,7 @@ func _retry() -> void:
 	ext.update(self, 0.0)
 
 func _process(dt: float) -> void:
-	if state == "chapter_two":
+	if state in ["chapter_two", "chapter_three"]:
 		return
 	if await_input_release and not _inputs_held():
 		await_input_release = false

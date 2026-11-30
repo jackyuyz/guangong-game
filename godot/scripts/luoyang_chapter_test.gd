@@ -197,7 +197,7 @@ func run() -> void:
 	chapter.model.start()
 	game._enter_chapter("luoyang")
 	check(game.chapter_two == chapter, "duplicate departure cannot instantiate a second chapter")
-	check(not game.journey.can_enter("sishui"), "unimplemented third chapter remains unavailable")
+	check(not game.journey.can_enter("sishui"), "third chapter remains locked before the second clear")
 	chapter.model._begin_play("chase")
 	play_to(chapter.model, "han_strike")
 	chapter._handle_chapter_events()
@@ -207,8 +207,8 @@ func run() -> void:
 	check(game.muted == chapter.muted and game.progress.is_cleared("luoyang"), "chapter sound settings preserve both chapter records")
 	game._leave_luoyang()
 	await process_frame
-	check(game.state == "map" and game.journey.selected == 1 and game.ui.visible and game.level.visible, "chapter return restores map and selected Luoyang stop")
-	check(game.journey.get_node("ScrollClip/Stops/Pass2/Seal").visible and not game.journey.can_enter("sishui"), "second completion seal does not open an unavailable third chapter")
+	check(game.state == "map" and game.journey.selected == 2 and game.ui.visible and game.level.visible, "second clear returns to the map and recommends the third chapter")
+	check(game.journey.get_node("ScrollClip/Stops/Pass2/Seal").visible and game.journey.can_enter("sishui"), "second completion seal opens the implemented tea banquet")
 	check(game.journey.get_node("ScrollClip/Caravan").position == game.journey.get_node("ScrollClip/TravelLuoyangEnd").position, "caravan advances to the authored second exit")
 	game.queue_free()
 	await process_frame
