@@ -32,6 +32,7 @@ var progress = preload("res://scripts/progress_store.gd").new()
 var reduced_motion = false
 var window_active = true
 var utility_panel = ""
+var _menu_departing = false
 var _first_clear_pending = false
 var _confirm_origin = "pause"
 var _confirm_to_map = false
@@ -118,18 +119,21 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN]:
 		window_active = true
+		if is_instance_valid(ui) and ui.is_node_ready(): ui.get_node("Root/MainMenu").present_music(self)
 		if is_instance_valid(journey): journey.set_suspended(state != "map" or not utility_panel.is_empty())
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or (what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and not OS.has_feature("web")):
 		_pause_for_focus_loss()
 
 func _on_web_focus_change(_arguments: Array) -> void:
 	window_active = not _web_document.hidden and _web_document.hasFocus()
+	ui.get_node("Root/MainMenu").present_music(self)
 	journey.set_suspended(state != "map" or not window_active or not utility_panel.is_empty())
 	if _web_document.hidden or not _web_document.hasFocus():
 		_pause_for_focus_loss()
 
 func _pause_for_focus_loss() -> void:
 	window_active = false
+	if is_instance_valid(ui) and ui.is_node_ready(): ui.get_node("Root/MainMenu").present_music(self)
 	if is_instance_valid(journey): journey.set_suspended(true)
 	if state in ["play", "finishing", "dying", "dialogue", "prologue"]:
 		resume_state = state
@@ -146,6 +150,7 @@ func _exit_tree() -> void:
 		tone_player.stop()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _menu_departing: return
 	if state == "chapter_two":
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -182,7 +187,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if show_culture and state in ["menu", "victory"]:
 			show_culture = false
 		elif state == "menu":
-			_start()
+			_action("start")
 		elif state == "dialogue":
 			_next_dialogue()
 		elif state == "prologue":
@@ -214,6 +219,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_tone(120, 0.09, 0.06)
 
 func _action(action: String) -> void:
+	if _menu_departing: return
 	if not utility_panel.is_empty() and action not in ["settings", "help", "utility_close", "mute", "motion", "sound_on", "sound_off", "motion_on", "motion_off"]:
 		return
 	if action in ["sound_on", "sound_off", "motion_on", "motion_off"]:
@@ -231,6 +237,16 @@ func _action(action: String) -> void:
 		_sync_scene()
 		return
 	match action:
+		"cover_music":
+			if state != "menu" or show_culture or not window_active: return
+			var menu = ui.get_node("Root/MainMenu")
+			var music = menu.music
+			var unlock_press: bool = menu.consume_music_unlock_press()
+			# A blocked first click enables sound without toggling the default off.
+			if progress.cover_music_enabled() and not muted and (unlock_press or music.waiting_for_audio):
+				music.request_audio()
+			else:
+				progress.save_cover_music(not progress.cover_music_enabled())
 		"credits":
 			if state != "menu" or show_culture: return
 			ui.remember_utility_focus()
@@ -279,7 +295,8 @@ func _action(action: String) -> void:
 			journey.set_reduced_motion(reduced_motion)
 			_save()
 		"start":
-			if state in ["menu", "victory"]: _start()
+			if state == "menu": _depart_menu()
+			elif state == "victory": _start()
 		"culture": show_culture = not show_culture
 		"prologue_sound":
 			if prologue.waiting_for_audio:
@@ -295,6 +312,7 @@ func _action(action: String) -> void:
 			_save()
 		"prologue_replay":
 			if show_culture and state in ["menu", "victory"]:
+				ui.get_node("Root/MainMenu/CoverMusic").stop_cover()
 				prologue_return_state = state
 				if prologue.begin(true):
 					state = "prologue"
@@ -332,7 +350,19 @@ func _action(action: String) -> void:
 			_save()
 	_sync_scene()
 
+func _depart_menu() -> void:
+	_menu_departing = true
+	var music = ui.get_node("Root/MainMenu/CoverMusic")
+	var fading: bool = music.begin_departure()
+	_sync_scene()
+	if fading: await get_tree().create_timer(music.FADE_OUT).timeout
+	if not is_inside_tree(): return
+	_menu_departing = false
+	_start()
+	if not window_active: _pause_for_focus_loss()
+
 func _start() -> void:
+	ui.get_node("Root/MainMenu/CoverMusic").stop_cover()
 	show_culture = false
 	prologue_return_state = ""
 	if progress.intro_state() == "unseen":

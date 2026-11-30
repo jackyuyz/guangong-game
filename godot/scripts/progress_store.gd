@@ -67,6 +67,13 @@ func best_score() -> int:
 func muted() -> bool:
 	return config.get_value("settings", "muted", false) == true
 
+func cover_music_enabled() -> bool:
+	return config.get_value("settings", "cover_music", true) != false
+
+func save_cover_music(enabled: bool) -> bool:
+	config.set_value("settings", "cover_music", enabled)
+	return save_file()
+
 func reduced_motion() -> bool:
 	if config.has_section_key("settings", "reduced_motion"):
 		return config.get_value("settings", "reduced_motion", false) == true

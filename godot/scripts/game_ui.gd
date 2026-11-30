@@ -130,7 +130,8 @@ func present(game: Node) -> void:
 	$Root/MainMenu.set_controls_visible(game.utility_panel not in ["settings", "credits"])
 	$Root/MainMenu/Start.text = "启程" if game.progress.intro_state() == "unseen" else "继续旅程"
 	$Root/MainMenu/Start.add_theme_font_size_override("font_size", 64 if game.progress.intro_state() == "unseen" else 38)
-	$Root/MainMenu.present_state(game.state == "menu" and not game.show_culture and game.utility_panel.is_empty(), game.muted, game.reduced_motion, game.window_active)
+	$Root/MainMenu.present_state(game.state == "menu" and not game.show_culture and game.utility_panel.is_empty() and not game._menu_departing, game.muted, game.reduced_motion, game.window_active)
+	$Root/MainMenu.present_music(game)
 	$Root/Pause/Menu.text = "返回主菜单" if game.resume_state == "prologue" else "返回旅图"
 	$Root/Pause/Menu.set_meta("action", "menu_confirm" if game.resume_state == "prologue" else "map_confirm")
 	$Root/Confirm/Menu.text = "返回旅图" if game._confirm_to_map else "返回菜单"

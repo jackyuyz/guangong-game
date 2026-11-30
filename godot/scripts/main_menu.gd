@@ -7,7 +7,11 @@ var window_active = true
 var last_hover_sound = -1000
 var hovered: Button
 var tweens: Dictionary = {}
-@onready var buttons: Array[Button] = [$Start, $Culture, $Mute, $Credits]
+var _music_unlock_press = false
+const MUSIC_ON = preload("res://assets/main-menu/music-on.svg")
+const MUSIC_OFF = preload("res://assets/main-menu/music-off.svg")
+@onready var music = $CoverMusic
+@onready var buttons: Array[Button] = [$Start, $Culture, $Mute, $Credits, $Music]
 
 func _ready() -> void:
 	for button in buttons:
@@ -54,6 +58,7 @@ func _focus(button: Button) -> void:
 
 func _down(button: Button) -> void:
 	if not active or not window_active: return
+	if button == $Music: _music_unlock_press = music.waiting_for_audio
 	_refresh(button, false, true)
 	if not muted: $ConfirmSound.play()
 
@@ -82,5 +87,19 @@ func _refresh(button: Button, instant: bool = false, pressed: bool = false) -> v
 		tween.tween_property(line, "modulate:a", line_alpha, 0.12)
 
 func set_controls_visible(showing: bool) -> void:
-	for path in ["Title", "Subtitle", "SubtitleStrokeLeft", "SubtitleStrokeRight", "Tagline", "Start", "Culture", "Mute", "Credits"]:
+	for path in ["Title", "Subtitle", "SubtitleStrokeLeft", "SubtitleStrokeRight", "Tagline", "Start", "Culture", "Mute", "Credits", "Music"]:
 		get_node(path).visible = showing
+
+func present_music(game: Node) -> void:
+	music.sync(game.state == "menu", game.progress.cover_music_enabled(), game.muted, game.window_active)
+	$Music.text = "音乐：关"
+	if game.progress.cover_music_enabled():
+		$Music.text = "音乐：开"
+		if game.muted: $Music.text = "音乐：已静音"
+		elif music.waiting_for_audio: $Music.text = "点击播放音乐"
+	$Music.icon = MUSIC_ON if game.progress.cover_music_enabled() and not game.muted else MUSIC_OFF
+
+func consume_music_unlock_press() -> bool:
+	var requested = _music_unlock_press
+	_music_unlock_press = false
+	return requested
